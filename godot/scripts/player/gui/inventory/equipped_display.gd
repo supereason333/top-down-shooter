@@ -42,6 +42,7 @@ func _slot_gui_input(event:InputEvent, slot:int):
 		elif event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			# clicked to get item
 			if items[slot]:
+				if slot == equipped_slot and !item_equip.can_unequip(): return
 				if root.request_drag(items[slot]):
 					remove_item(slot)
 					display_tooltip(slot)
