@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bl41wo4tj4o48" path="res://scripts/world/world.gd" id="1_4wyf3"]
 [ext_resource type="PackedScene" uid="uid://cf0bmrhgluk3u" path="res://scenes/player/player.tscn" id="1_f3sb7"]
 [ext_resource type="Script" uid="uid://vicgaoono61g" path="res://scripts/world/projectile_mngr.gd" id="2_k0juu"]
+[ext_resource type="Script" uid="uid://cwxubrqq2efdg" path="res://scripts/world/item_drops.gd" id="3_qfnet"]
 [ext_resource type="PackedScene" uid="uid://bbtlv40mjnrgo" path="res://scenes/item_stuff/item_pickup.tscn" id="4_k0juu"]
 [ext_resource type="PackedScene" uid="uid://csq18umm7ox43" path="res://scenes/entities/test_entity.tscn" id="5_71j4m"]
 
@@ -45,6 +46,9 @@ script = ExtResource("1_4wyf3")
 
 [node name="ProjectilesMngr" type="Node3D" parent="." unique_id=373267634]
 script = ExtResource("2_k0juu")
+
+[node name="ItemDrops" type="Node3D" parent="." unique_id=89572475]
+script = ExtResource("3_qfnet")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1960444622]
 environment = SubResource("Environment_fj7yv")

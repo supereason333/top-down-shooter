@@ -13,11 +13,13 @@
 [ext_resource type="Script" uid="uid://cm2uedqpsdxui" path="res://scripts/player/item_equip.gd" id="7_8ydkj"]
 [ext_resource type="Script" uid="uid://cjk56c4mekcve" path="res://scripts/player/gui/ui_mngr.gd" id="9_h17s1"]
 [ext_resource type="Theme" uid="uid://0ghsfj13nmiv" path="res://resources/themes/ui_default.tres" id="10_gx1jg"]
+[ext_resource type="Script" uid="uid://dh0fgd4djv5im" path="res://scripts/player/mouse_ray.gd" id="11_cnsyf"]
 [ext_resource type="Script" uid="uid://cs522qwhcipw" path="res://scripts/player/gui/inventory/inventory.gd" id="11_gx1jg"]
 [ext_resource type="Script" uid="uid://d2kmikqpa3ai8" path="res://scripts/player/gui/inventory/body_equipped.gd" id="12_fm80t"]
 [ext_resource type="Script" uid="uid://4yxgo50c321d" path="res://scripts/player/gui/inventory/inventory_containers.gd" id="12_ugbui"]
 [ext_resource type="PackedScene" uid="uid://osckj4xj15i" path="res://scenes/player/gui/hover_button.tscn" id="13_gx1jg"]
 [ext_resource type="Texture2D" uid="uid://bie8k0hkms4ma" path="res://assets/icon.svg" id="13_kvlxm"]
+[ext_resource type="Script" uid="uid://b2p7d7j13ip1c" path="res://scripts/player/gui/misc_hud/misc_hud.gd" id="14_007i1"]
 [ext_resource type="PackedScene" uid="uid://crkd1jmyoefj1" path="res://scenes/player/gui/tooltip_panel.tscn" id="15_myrg7"]
 [ext_resource type="Script" uid="uid://ct5k67k8cxae2" path="res://scripts/player/gui/inventory/equipped_display.gd" id="18_lgqa7"]
 [ext_resource type="Script" uid="uid://b0ms141glek8h" path="res://scripts/item_system/class_scripts/item_filter/item_filter.gd" id="19_3j4b4"]
@@ -118,7 +120,7 @@ metadata/_custom_type_script = "uid://b0ms141glek8h"
 
 [node name="Player" type="RigidBody3D" unique_id=363198349]
 physics_interpolation_mode = 1
-collision_layer = 2
+collision_layer = 3
 axis_lock_angular_x = true
 axis_lock_angular_y = true
 axis_lock_angular_z = true
@@ -133,7 +135,7 @@ max_force = 30000.0
 unique_name_in_owner = true
 script = ExtResource("2_qek5x")
 body_containers = Array[ExtResource("3_je7p5")]([SubResource("Resource_fm80t"), SubResource("Resource_gx1jg"), SubResource("Resource_ugbui"), SubResource("Resource_fcs02"), SubResource("Resource_myrg7")])
-preload_items = Array[StringName]([&"test_container", &"test_container", &"gun", &"counter", &"test_container_small", &"counter", &"counter", &"counter", &"counter", &"counter", &"counter", &"counter", &"counter", &"gun", &"gun", &"gun", &"gun", &"gun"])
+preload_items = Array[StringName]([&"gun"])
 
 [node name="Health" type="Node" parent="." unique_id=121180424]
 script = ExtResource("6_ioxgp")
@@ -245,6 +247,10 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0963821, -0.40912968)
 script = ExtResource("7_8ydkj")
 
+[node name="ItemDropPoint" type="Node3D" parent="Rotate" unique_id=1604368087]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1770958, -0.87408435)
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1944815126 node_paths=PackedStringArray("target")]
 physics_interpolation_mode = 2
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 7.0129585, 0)
@@ -258,6 +264,7 @@ max_distance = 1.0
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 target_position = Vector3(0, -10, 0)
 collision_mask = 5
+script = ExtResource("11_cnsyf")
 
 [node name="MouseMarker" type="MeshInstance3D" parent="Camera3D" unique_id=2060806440]
 physics_interpolation_mode = 1
@@ -266,8 +273,51 @@ top_level = true
 mesh = SubResource("SphereMesh_gmlin")
 surface_material_override/0 = ExtResource("4_lvxji")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=209759056]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=209759056 node_paths=PackedStringArray("controls")]
 script = ExtResource("9_h17s1")
+controls = [NodePath("HUD"), NodePath("InventoryUIRoot"), NodePath("OverrideUI")]
+
+[node name="MiscHUD" type="Control" parent="CanvasLayer" unique_id=2139917231]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("10_gx1jg")
+script = ExtResource("14_007i1")
+
+[node name="MouseFollow" type="Control" parent="CanvasLayer/MiscHUD" unique_id=1435730285]
+layout_mode = 1
+anchors_preset = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/MiscHUD/MouseFollow" unique_id=963914336]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MiscHUD/MouseFollow/PanelContainer" unique_id=276764898]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/MiscHUD/MouseFollow/PanelContainer/MarginContainer" unique_id=133547347]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="CanvasLayer/MiscHUD/MouseFollow/PanelContainer/MarginContainer/VBox" unique_id=2036876017]
+layout_mode = 2
+text = "text"
+
+[node name="MassLabel" type="Label" parent="CanvasLayer/MiscHUD/MouseFollow/PanelContainer/MarginContainer/VBox" unique_id=805307255]
+layout_mode = 2
+text = "mass"
 
 [node name="HUD" type="Control" parent="CanvasLayer" unique_id=1908987801]
 visible = false
@@ -942,6 +992,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [connection signal="raycast_collision_updated" from="Camera3D" to="Rotate" method="_raycast_collision_changed"]
+[connection signal="raycast_collision_updated" from="Camera3D/MouseRay" to="Rotate" method="_raycast_collision_changed"]
 [connection signal="gui_input" from="CanvasLayer/InventoryUIRoot/InventoryContainers/HBox/ClearPanel/MouseCatcher" to="CanvasLayer/InventoryUIRoot/InventoryContainers" method="_mouse_catcher_gui_input"]
 [connection signal="mouse_entered" from="CanvasLayer/InventoryUIRoot/InventoryContainers/HBox/ClearPanel/MouseCatcher" to="CanvasLayer/InventoryUIRoot/InventoryContainers/HBox/TooltipPanel" method="show"]
 [connection signal="mouse_exited" from="CanvasLayer/InventoryUIRoot/InventoryContainers/HBox/ClearPanel/MouseCatcher" to="CanvasLayer/InventoryUIRoot/InventoryContainers/HBox/TooltipPanel" method="hide"]

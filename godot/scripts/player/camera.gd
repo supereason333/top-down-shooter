@@ -53,15 +53,6 @@ func _viewport_size_changed() -> void:
 	viewport_size = get_viewport().get_visible_rect().size
 	view_depth = (viewport_size.y / 2.0) / tan(deg_to_rad(fov) / 2)
 
-func _physics_process(_delta: float) -> void:
-	if mouse_raycast.get_collider():
-		mouse_marker.visible = true
-		var collision_pos := mouse_raycast.get_collision_point()
-		raycast_collision_updated.emit(collision_pos)
-		mouse_marker.global_position = collision_pos
-	else:
-		mouse_marker.visible = false
-
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		var d:Vector2 = event.position - viewport_size / 2.0

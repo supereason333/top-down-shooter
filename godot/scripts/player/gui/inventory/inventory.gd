@@ -36,3 +36,9 @@ func take_drag_item() -> ItemData:
 	current_held = null
 	drag_finished.emit()
 	return held
+
+func _unhandled_input(event: InputEvent) -> void:
+	if !visible: return
+	if event is InputEventMouseButton:
+		if current_held and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
+			Global.item_drops.drop_item(take_drag_item(), %ItemDropPoint.global_transform)

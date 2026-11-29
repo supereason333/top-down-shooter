@@ -5,6 +5,7 @@ extends Node
 
 var world:World
 var projectile_mngr:ProjectilesMngr
+var item_drops:WorldItemDrops
 
 func _ready() -> void:
 	item_lib.initialize()

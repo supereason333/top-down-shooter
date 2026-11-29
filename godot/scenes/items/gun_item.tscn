@@ -7,7 +7,7 @@ size = Vector3(0.118, 0.105, 0.772)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_s0erd"]
 radius = 0.09716797
-height = 0.40820313
+height = 0.23339844
 
 [node name="Gun" type="Node3D" unique_id=130610549]
 script = ExtResource("1_s0erd")

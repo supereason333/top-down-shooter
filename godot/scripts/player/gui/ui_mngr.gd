@@ -5,19 +5,17 @@ class_name UiMngr
 @onready var inventory:Control = %InventoryUIRoot
 @onready var override_ui:Control = $OverrideUI
 
-var controls:Array[Control]
+@export var controls:Array[Control]
 var active:int
 var default:int
 
 func _ready() -> void:
-	var children := get_children()
-	for c in children.size():
-		var child = children[c]
-		if child is Control:
-			if child == inventory:
-				default = c
-			child.hide()
-			controls.append(child)
+	for c in controls.size():
+		if controls[c] == inventory:
+			default = c
+			controls[c].show()
+		else:
+			controls[c].hide()
 	set_default()
 
 func set_active_id(id:int) -> void:
