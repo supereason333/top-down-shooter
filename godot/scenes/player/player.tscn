@@ -2,12 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://c24yl51b4lleb" path="res://assets/models/player/Y Bot.fbx" id="1_8afob"]
 [ext_resource type="Script" uid="uid://cmyxlsg05k5w3" path="res://scripts/player/player.gd" id="1_dovo2"]
+[ext_resource type="PhysicsMaterial" uid="uid://b272leb6jru0j" path="res://resources/entity_physics_materia.tres" id="1_yj68g"]
 [ext_resource type="Script" uid="uid://cr07putyvg8rb" path="res://scripts/player/player_rotate.gd" id="2_p47bc"]
 [ext_resource type="Script" uid="uid://dbktf3ieyi2ny" path="res://scripts/player/inventory.gd" id="2_qek5x"]
 [ext_resource type="Script" uid="uid://cja4qrm7jr227" path="res://scripts/player/camera.gd" id="3_gmlin"]
 [ext_resource type="Script" uid="uid://ukpbupg5i0g4" path="res://scripts/item_system/class_scripts/item_container.gd" id="3_je7p5"]
 [ext_resource type="Script" uid="uid://diw6hywyxjmt7" path="res://scripts/item_system/class_scripts/item_filter/must_have.gd" id="4_fcs02"]
 [ext_resource type="Material" uid="uid://dkak10a8awv5" path="res://resources/material/red_unshaded.tres" id="4_lvxji"]
+[ext_resource type="Script" uid="uid://cjrxwvijmmq2n" path="res://scripts/entities/class_scripts/basic_health.gd" id="6_ioxgp"]
 [ext_resource type="Script" uid="uid://cm2uedqpsdxui" path="res://scripts/player/item_equip.gd" id="7_8ydkj"]
 [ext_resource type="Script" uid="uid://cjk56c4mekcve" path="res://scripts/player/gui/ui_mngr.gd" id="9_h17s1"]
 [ext_resource type="Theme" uid="uid://0ghsfj13nmiv" path="res://resources/themes/ui_default.tres" id="10_gx1jg"]
@@ -20,9 +22,6 @@
 [ext_resource type="Script" uid="uid://ct5k67k8cxae2" path="res://scripts/player/gui/inventory/equipped_display.gd" id="18_lgqa7"]
 [ext_resource type="Script" uid="uid://b0ms141glek8h" path="res://scripts/item_system/class_scripts/item_filter/item_filter.gd" id="19_3j4b4"]
 [ext_resource type="Script" uid="uid://buoddtpla3ijt" path="res://scripts/player/gui/inventory/equipped_grid.gd" id="19_8ydkj"]
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_dovo2"]
-friction = 0.52
 
 [sub_resource type="Resource" id="Resource_kvlxm"]
 script = ExtResource("4_fcs02")
@@ -124,7 +123,7 @@ axis_lock_angular_x = true
 axis_lock_angular_y = true
 axis_lock_angular_z = true
 mass = 70.0
-physics_material_override = SubResource("PhysicsMaterial_dovo2")
+physics_material_override = ExtResource("1_yj68g")
 script = ExtResource("1_dovo2")
 walk_speed = 2.0
 sprint_speed = 4.0
@@ -135,6 +134,9 @@ unique_name_in_owner = true
 script = ExtResource("2_qek5x")
 body_containers = Array[ExtResource("3_je7p5")]([SubResource("Resource_fm80t"), SubResource("Resource_gx1jg"), SubResource("Resource_ugbui"), SubResource("Resource_fcs02"), SubResource("Resource_myrg7")])
 preload_items = Array[StringName]([&"test_container", &"test_container", &"gun", &"counter", &"test_container_small", &"counter", &"counter", &"counter", &"counter", &"counter", &"counter", &"counter", &"counter", &"gun", &"gun", &"gun", &"gun", &"gun"])
+
+[node name="Health" type="Node" parent="." unique_id=121180424]
+script = ExtResource("6_ioxgp")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=246572661]
 physics_interpolation_mode = 2

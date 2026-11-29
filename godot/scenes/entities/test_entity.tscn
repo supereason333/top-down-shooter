@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://csq18umm7ox43"]
+
+[ext_resource type="Script" uid="uid://bdy87e70miun1" path="res://scripts/entities/class_scripts/entity_base.gd" id="1_6n4p4"]
+[ext_resource type="PhysicsMaterial" uid="uid://b272leb6jru0j" path="res://resources/entity_physics_materia.tres" id="1_ndw1m"]
+[ext_resource type="Script" uid="uid://cjrxwvijmmq2n" path="res://scripts/entities/class_scripts/basic_health.gd" id="2_ndw1m"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fchiu"]
+radius = 0.28271484
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_mllyk"]
+radius = 0.283
+
+[node name="Entity3D" type="RigidBody3D" unique_id=1002019903 node_paths=PackedStringArray("health")]
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+mass = 60.0
+physics_material_override = ExtResource("1_ndw1m")
+script = ExtResource("1_6n4p4")
+health = NodePath("BasicHealth")
+metadata/_custom_type_script = "uid://bdy87e70miun1"
+
+[node name="BasicHealth" type="Node" parent="." unique_id=1978069988]
+script = ExtResource("2_ndw1m")
+metadata/_custom_type_script = "uid://cjrxwvijmmq2n"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1629044657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_fchiu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1681355853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_mllyk")
+
+[connection signal="death" from="BasicHealth" to="." method="queue_free"]

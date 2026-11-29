@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dougbhd3e55wr"]
+
+[ext_resource type="Script" uid="uid://bt758k1ds60gc" path="res://scripts/projectile_system/projectiles/bullet_ray_projectile.gd" id="1_0ngf8"]
+
+[node name="BulletRay" type="Node3D" unique_id=8310917]
+script = ExtResource("1_0ngf8")
+metadata/_custom_type_script = "uid://bccvsiv527rng"
