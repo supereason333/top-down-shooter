@@ -5,9 +5,25 @@
 [sub_resource type="BoxMesh" id="BoxMesh_s0erd"]
 size = Vector3(0.118, 0.105, 0.772)
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_s0erd"]
+radius = 0.09716797
+height = 0.40820313
+
 [node name="Gun" type="Node3D" unique_id=130610549]
 script = ExtResource("1_s0erd")
 metadata/_custom_type_script = "uid://t6qe7ekghr3e"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1057572079]
+visible = false
 mesh = SubResource("BoxMesh_s0erd")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1105066994]
+transform = Transform3D(4.7767136e-15, -1, -4.3711392e-08, -1.09278474e-07, -4.371139e-08, 1.0000001, -2.5, 0, -4.3711392e-08, 0, -0.017166197, 0)
+text = "gun"
+
+[node name="CollisionDetection" type="Area3D" parent="." unique_id=1761705145]
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionDetection" unique_id=238575619]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_s0erd")

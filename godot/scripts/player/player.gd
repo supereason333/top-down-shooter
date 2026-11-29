@@ -1,4 +1,4 @@
-extends Entity3D
+extends RigidBody3D
 class_name Player
 
 @onready var player_rotate:Node3D = $Rotate

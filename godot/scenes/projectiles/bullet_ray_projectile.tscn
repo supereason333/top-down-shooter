@@ -4,4 +4,5 @@
 
 [node name="BulletRay" type="Node3D" unique_id=8310917]
 script = ExtResource("1_0ngf8")
+lifetime = 1.0
 metadata/_custom_type_script = "uid://bccvsiv527rng"

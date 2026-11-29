@@ -80,3 +80,6 @@ preloaded_item = &"gun"
 
 [node name="Entity3D" parent="." unique_id=1002019903 instance=ExtResource("5_71j4m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4107757, 0, -4.3842297)
+
+[node name="Entity3D2" parent="." unique_id=1072357076 instance=ExtResource("5_71j4m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4107757, 2.2629008, -4.211654)
