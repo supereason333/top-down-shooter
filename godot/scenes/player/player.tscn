@@ -600,6 +600,7 @@ size_flags_vertical = 8
 theme_type_variation = &"InvisPanel"
 
 [node name="Equipped" type="VBoxContainer" parent="CanvasLayer/InventoryUIRoot/LLower/PanelContainer" unique_id=1736286810 node_paths=PackedStringArray("display_slots")]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 8
 script = ExtResource("18_lgqa7")

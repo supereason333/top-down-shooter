@@ -1,4 +1,5 @@
 extends VBoxContainer
+class_name EquippedDisplay
 
 signal item_added(slot:int, item:ItemData)
 signal item_removed(slot:int)
@@ -46,6 +47,15 @@ func _slot_gui_input(event:InputEvent, slot:int):
 				if root.request_drag(items[slot]):
 					remove_item(slot)
 					display_tooltip(slot)
+
+## adds to any free slot
+func try_add_item(item:ItemData) -> bool:
+	for slot in display_slots.size():
+		if !items[slot]:
+			add_item(slot, item)
+			return true
+	return false
+
 
 func add_item(slot:int, item:ItemData):
 	items[slot] = item

@@ -6,6 +6,8 @@ signal container_removed(container:ContainerItem, old_id:int)
 signal body_item_added(item:ItemData, container:int)
 signal body_item_removed(item:ItemData, container:int)
 
+@onready var equipped_display:EquippedDisplay = %Equipped
+
 @export var body_containers:Array[ItemContainer]			# ItemContainer is container base class, ContainerItem is item class for a item that is a container!!!!!!! why did i name it that
 @export var preload_items:Array[StringName]		# stuff to load into inventory at ready
 
@@ -21,6 +23,7 @@ func _ready() -> void:
 		body_containers[c].item_added.connect(_on_item_added.bind(c))
 		body_containers[c].item_removed.connect(_on_item_removed.bind(c))
 
+	await get_tree().process_frame
 
 	for preload_item in preload_items:
 		var item := Global.item_lib.get_new(preload_item)
@@ -42,7 +45,7 @@ func add_item(item:ItemData) -> bool:
 		var container := container_item.get_container()
 		if !container.can_add(item): continue
 		if container.add_item(item): return true
-	return false
+	return equipped_display.try_add_item(item)
 
 func add_container_item_at(item:ItemData, container:int, pos:Vector2i) -> bool:
 	if container < 0 or container >= stored_containers.size(): return false
