@@ -2,6 +2,7 @@
 extends Node3D
 class_name Item3D
 
+signal consumed
 signal remove_blocked
 signal remove_unblocked
 

@@ -1,29 +1,26 @@
 [gd_scene format=3 uid="uid://dwyo3ihhn40r"]
 
 [ext_resource type="Script" uid="uid://dp0qmlemd8f0j" path="res://scripts/item_system/item_scripts/gun_item.gd" id="1_s0erd"]
+[ext_resource type="ArrayMesh" uid="uid://dnqhccpxt8qk6" path="res://assets/not_final/models/guns/smg-mp5.obj" id="2_jnbt5"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_s0erd"]
-size = Vector3(0.118, 0.105, 0.772)
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_s0erd"]
-radius = 0.09716797
-height = 0.23339844
+[sub_resource type="SphereShape3D" id="SphereShape3D_5ofgn"]
+radius = 0.027577458
 
 [node name="Gun" type="Node3D" unique_id=130610549]
 script = ExtResource("1_s0erd")
 metadata/_custom_type_script = "uid://t6qe7ekghr3e"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1057572079]
-visible = false
-mesh = SubResource("BoxMesh_s0erd")
-
-[node name="Label3D" type="Label3D" parent="." unique_id=1105066994]
-transform = Transform3D(4.7767136e-15, -1, -4.3711392e-08, -1.09278474e-07, -4.371139e-08, 1.0000001, -2.5, 0, -4.3711392e-08, 0, -0.017166197, 0)
-text = "gun"
-
 [node name="CollisionDetection" type="Area3D" parent="." unique_id=1761705145]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.1704226e-08, 0.0031951964, -0.36641237)
 collision_layer = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionDetection" unique_id=238575619]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
-shape = SubResource("CapsuleShape3D_s0erd")
+shape = SubResource("SphereShape3D_5ofgn")
+
+[node name="SmgMp5" type="MeshInstance3D" parent="." unique_id=1486831122]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -1.621682e-08, -0.17778347, -0.08828214)
+mesh = ExtResource("2_jnbt5")
+
+[node name="BulletOrigin" type="Marker3D" parent="." unique_id=1155241030]
+transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 3.7921048e-08, -2.540648e-06, -0.36664832)

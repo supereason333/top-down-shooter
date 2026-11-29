@@ -1,6 +1,7 @@
 extends Item3D
 
 @onready var collision_detection:Area3D = $CollisionDetection
+@onready var bullet_origin:Marker3D = $BulletOrigin
 
 var _can_unequip := true
 
@@ -17,5 +18,6 @@ func _item_input(event:InputEvent):
 	if event is InputEventMouseButton:
 		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			if !collision_detection.get_overlapping_bodies().is_empty():
+				print(collision_detection.get_overlapping_bodies())
 				return	# gun inside wall, cant fire
-			Global.projectile_mngr.register_new_default("bullet_ray", global_transform)
+			Global.projectile_mngr.register_new_default("bullet_ray", bullet_origin.global_transform)

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cf0bmrhgluk3u"]
 
-[ext_resource type="PackedScene" uid="uid://c24yl51b4lleb" path="res://assets/models/player/Y Bot.fbx" id="1_8afob"]
+[ext_resource type="PackedScene" uid="uid://c24yl51b4lleb" path="res://assets/not_final/models/player/Y Bot.fbx" id="1_8afob"]
 [ext_resource type="Script" uid="uid://cmyxlsg05k5w3" path="res://scripts/player/player.gd" id="1_dovo2"]
 [ext_resource type="PhysicsMaterial" uid="uid://b272leb6jru0j" path="res://resources/entity_physics_materia.tres" id="1_yj68g"]
 [ext_resource type="Script" uid="uid://cr07putyvg8rb" path="res://scripts/player/player_rotate.gd" id="2_p47bc"]
@@ -135,7 +135,6 @@ max_force = 30000.0
 unique_name_in_owner = true
 script = ExtResource("2_qek5x")
 body_containers = Array[ExtResource("3_je7p5")]([SubResource("Resource_fm80t"), SubResource("Resource_gx1jg"), SubResource("Resource_ugbui"), SubResource("Resource_fcs02"), SubResource("Resource_myrg7")])
-preload_items = Array[StringName]([&"gun"])
 
 [node name="Health" type="Node" parent="." unique_id=121180424]
 script = ExtResource("6_ioxgp")
@@ -150,10 +149,10 @@ shape = SubResource("CapsuleShape3D_dovo2")
 physics_interpolation_mode = 1
 script = ExtResource("2_p47bc")
 
-[node name="Y Bot" parent="Rotate" unique_id=1260027258 instance=ExtResource("1_8afob")]
+[node name="Y Bot" parent="Rotate" unique_id=1229216924 instance=ExtResource("1_8afob")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="Skeleton3D" parent="Rotate/Y Bot" index="0" unique_id=1812211090]
+[node name="Skeleton3D" parent="Rotate/Y Bot" index="0" unique_id=1292630958]
 bones/2/position = Vector3(0, 0.11731978, 2.7755576e-17)
 bones/2/rotation = Quaternion(0.00019609246, -1.8268114e-09, -9.316071e-06, 1)
 bones/3/position = Vector3(1.931492e-13, 0.13458836, 6.3143935e-15)

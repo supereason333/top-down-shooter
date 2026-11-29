@@ -7,9 +7,12 @@
 [ext_resource type="Script" uid="uid://ccmmrvuixoi4k" path="res://scripts/item_system/item_scripts/counter_item_res.gd" id="3_l6rrl"]
 [ext_resource type="PackedScene" uid="uid://dwyo3ihhn40r" path="res://scenes/items/gun_item.tscn" id="4_js284"]
 [ext_resource type="Script" uid="uid://g4jg6b7fltqd" path="res://scripts/item_system/item_scripts/gun_item_res.gd" id="5_jhwnd"]
+[ext_resource type="Texture2D" uid="uid://bi8w7nmf814yd" path="res://assets/not_final/icons/guns/mp5.png" id="6_05xdy"]
 [ext_resource type="Script" uid="uid://ukpbupg5i0g4" path="res://scripts/item_system/class_scripts/item_container.gd" id="7_1kvoi"]
 [ext_resource type="Texture2D" uid="uid://bie8k0hkms4ma" path="res://assets/icon.svg" id="7_xmsor"]
 [ext_resource type="Script" uid="uid://duuvryyvvhlc8" path="res://scripts/item_system/class_scripts/container_item.gd" id="8_xmsor"]
+[ext_resource type="Texture2D" uid="uid://q740ifxycg6f" path="res://assets/not_final/prob_copyrighted_stuff/tool_belt.jpg" id="11_d7p1t"]
+[ext_resource type="PackedScene" uid="uid://5bmqhbrvolnu" path="res://scenes/items/consumable_test.tscn" id="12_qlpoh"]
 
 [sub_resource type="Resource" id="Resource_v115c"]
 script = ExtResource("1_jhwnd")
@@ -28,7 +31,8 @@ metadata/_custom_type_script = "uid://ccmmrvuixoi4k"
 script = ExtResource("1_jhwnd")
 id = &"gun"
 item_scene = ExtResource("4_js284")
-inventory_icon = ExtResource("7_xmsor")
+inventory_icon = ExtResource("6_05xdy")
+size = Vector2i(2, 1)
 tags = Array[int]([1])
 metadata/_custom_type_script = "uid://cbjx6e4un0qvh"
 
@@ -76,12 +80,47 @@ script = ExtResource("8_xmsor")
 container = SubResource("Resource_wptjr")
 metadata/_custom_type_script = "uid://duuvryyvvhlc8"
 
+[sub_resource type="Resource" id="Resource_3re0p"]
+script = ExtResource("1_jhwnd")
+id = &"toolbelt"
+inventory_icon = ExtResource("11_d7p1t")
+size = Vector2i(2, 2)
+tags = Array[int]([4])
+metadata/_custom_type_script = "uid://cbjx6e4un0qvh"
+
+[sub_resource type="Resource" id="Resource_32bob"]
+script = ExtResource("7_1kvoi")
+name = "Toolbelt"
+size = Vector2i(3, 2)
+metadata/_custom_type_script = "uid://ukpbupg5i0g4"
+
+[sub_resource type="Resource" id="Resource_yjoqh"]
+script = ExtResource("8_xmsor")
+container = SubResource("Resource_32bob")
+display_name = "Toolbelt"
+mass = 0.4
+metadata/_custom_type_script = "uid://duuvryyvvhlc8"
+
+[sub_resource type="Resource" id="Resource_k4sn5"]
+script = ExtResource("1_jhwnd")
+id = &"consumable"
+item_scene = ExtResource("12_qlpoh")
+inventory_icon = ExtResource("7_xmsor")
+metadata/_custom_type_script = "uid://cbjx6e4un0qvh"
+
+[sub_resource type="Resource" id="Resource_xyxbi"]
+script = ExtResource("1_p8ygr")
+display_name = "Consumable"
+metadata/_custom_type_script = "uid://buhxri6bk3fob"
+
 [resource]
 script = ExtResource("2_0qfbg")
 lib = Dictionary[ExtResource("1_jhwnd"), ExtResource("1_p8ygr")]({
 SubResource("Resource_v115c"): SubResource("Resource_05xdy"),
 SubResource("Resource_xmsor"): SubResource("Resource_vvl67"),
 SubResource("Resource_d7p1t"): SubResource("Resource_e80q0"),
-SubResource("Resource_dneyk"): SubResource("Resource_vfdf0")
+SubResource("Resource_dneyk"): SubResource("Resource_vfdf0"),
+SubResource("Resource_3re0p"): SubResource("Resource_yjoqh"),
+SubResource("Resource_k4sn5"): SubResource("Resource_xyxbi")
 })
 metadata/_custom_type_script = "uid://bt51drjury4kt"

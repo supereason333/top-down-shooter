@@ -17,6 +17,7 @@ var items:Array[ItemData]
 
 func _ready() -> void:
 	item_equip.remove_unblocked.connect(_on_can_unequip)
+	item_equip.item_consumed.connect(_on_item_consumed)
 	equipped_changed.connect(_on_equipped_changed)
 	item_added.connect(_on_item_added)
 	item_removed.connect(_on_item_removed)
@@ -121,6 +122,13 @@ func _on_can_unequip():
 	equipped_changed.emit(queued_equip_slot)
 	equipped_slot = queued_equip_slot
 	queued_equip_slot = -1
+
+func _on_item_consumed():
+	items[equipped_slot] = null
+	display_slots[equipped_slot].single_panel.hide()
+	display_slots[equipped_slot].texture.hide()
+
+	item_removed.emit(equipped_slot)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("equip_primary") and equipped_slot != 0:

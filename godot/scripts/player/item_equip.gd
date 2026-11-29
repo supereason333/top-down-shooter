@@ -1,6 +1,7 @@
 extends Node3D
 class_name ItemEquip
 
+signal item_consumed
 signal remove_blocked
 signal remove_unblocked
 
@@ -19,6 +20,7 @@ func force_equip(new:ItemData):
 
 		instance.remove_blocked.connect(remove_blocked.emit)
 		instance.remove_unblocked.connect(remove_unblocked.emit)
+		instance.consumed.connect(_on_consumed)
 
 func equip_item(new:ItemData) -> bool:
 	if !unequip(): return false
@@ -32,6 +34,7 @@ func equip_item(new:ItemData) -> bool:
 
 		instance.remove_blocked.connect(remove_blocked.emit)
 		instance.remove_unblocked.connect(remove_unblocked.emit)
+		instance.consumed.connect(_on_consumed)
 
 	return true
 
@@ -63,3 +66,9 @@ func can_unequip() -> bool:
 func _unhandled_input(event: InputEvent) -> void:
 	if instance:
 		instance._item_input(event)
+
+func _on_consumed():
+	instance = null
+	item = null
+	item_consumed.emit()
+	remove_unblocked.emit()

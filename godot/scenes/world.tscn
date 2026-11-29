@@ -50,6 +50,18 @@ script = ExtResource("2_k0juu")
 [node name="ItemDrops" type="Node3D" parent="." unique_id=89572475]
 script = ExtResource("3_qfnet")
 
+[node name="ItemPickup" parent="ItemDrops" unique_id=19798014 instance=ExtResource("4_k0juu")]
+transform = Transform3D(0.72162694, -0.29859784, 0.62457496, 0.38234478, 0.92401975, 0, -0.5771196, 0.23880297, 0.78096485, 3.8451424, 1, 2.245115)
+preloaded_item = &"toolbelt"
+
+[node name="ItemPickup2" parent="ItemDrops" unique_id=810993162 instance=ExtResource("4_k0juu")]
+transform = Transform3D(0.73061687, 0.57823604, 0.36310062, -0.3648725, 0.7801386, -0.50818485, -0.5771196, 0.23880297, 0.78096485, 3.4662626, 1.7700791, 2.0866745)
+preloaded_item = &"gun"
+
+[node name="ItemPickup3" parent="ItemDrops" unique_id=1834114583 instance=ExtResource("4_k0juu")]
+transform = Transform3D(0.73061687, 0.57823604, 0.36310062, -0.3648725, 0.7801386, -0.50818485, -0.5771196, 0.23880297, 0.78096485, 1.9526076, 1.7700791, 2.0866745)
+preloaded_item = &"consumable"
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1960444622]
 environment = SubResource("Environment_fj7yv")
 
@@ -78,12 +90,8 @@ mesh = SubResource("BoxMesh_nnsk1")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D2/StaticBody3D" unique_id=1091521318]
 shape = SubResource("BoxShape3D_nnsk1")
 
-[node name="ItemPickup" parent="." unique_id=19798014 instance=ExtResource("4_k0juu")]
-transform = Transform3D(0.72162694, -0.29859784, 0.62457496, 0.38234478, 0.92401975, 0, -0.5771196, 0.23880297, 0.78096485, 3.8451424, 1, 2.245115)
-preloaded_item = &"gun"
-
 [node name="Entity3D" parent="." unique_id=1002019903 instance=ExtResource("5_71j4m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4107757, 0, -4.3842297)
 
 [node name="Entity3D2" parent="." unique_id=1072357076 instance=ExtResource("5_71j4m")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4107757, 2.2629008, -4.211654)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7878115, 2.2629008, -4.4373264)

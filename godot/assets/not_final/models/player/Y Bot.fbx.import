@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c24yl51b4lleb"
-path="res://.godot/imported/Y Bot.fbx-0709e436e8a88390467276ffca7c352f.scn"
+path="res://.godot/imported/Y Bot.fbx-8413fce5bcd96f48de5779b84d5634c5.scn"
 
 [deps]
 
-source_file="res://assets/models/player/Y Bot.fbx"
-dest_files=["res://.godot/imported/Y Bot.fbx-0709e436e8a88390467276ffca7c352f.scn"]
+source_file="res://assets/not_final/models/player/Y Bot.fbx"
+dest_files=["res://.godot/imported/Y Bot.fbx-8413fce5bcd96f48de5779b84d5634c5.scn"]
 
 [params]
 

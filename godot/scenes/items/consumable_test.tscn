@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://5bmqhbrvolnu"]
+
+[ext_resource type="Script" uid="uid://u5fukpcg7mbw" path="res://scripts/item_system/item_scripts/consumable_test.gd" id="1_46jji"]
+
+[node name="ConsumableTest" type="Node3D" unique_id=613696574]
+script = ExtResource("1_46jji")
+metadata/_custom_type_script = "uid://t6qe7ekghr3e"
