@@ -9,6 +9,7 @@ var instance:Item3D
 
 func force_equip(new:ItemData):
 	force_unequip()
+	if !new: return
 
 	item = new
 	instance = Global.item_lib.get_new_instance(new.id)
