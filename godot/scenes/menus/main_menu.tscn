@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://2bgw54yhsy6p"]
+
+[ext_resource type="Script" uid="uid://bre8m8ke6bdqn" path="res://scripts/menus/main_menu.gd" id="1_xqga4"]
+
+[node name="MainMenu" type="Control" unique_id=691305855]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xqga4")
+
+[node name="Label" type="Label" parent="." unique_id=909172133]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Main menu"
+
+[node name="TutorialButton" type="Button" parent="." unique_id=1052297527]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -445.0
+offset_top = -113.0
+offset_right = -128.0
+offset_bottom = 92.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Play foundation"
+
+[node name="Button2" type="Button" parent="." unique_id=1595561304]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 107.0
+offset_top = -108.0
+offset_right = 424.0
+offset_bottom = 97.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Play other world"
+
+[node name="Quit" type="Button" parent="." unique_id=1133069285]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -388.0
+offset_top = -269.0
+offset_right = -71.0
+offset_bottom = -64.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Quit"
+
+[connection signal="pressed" from="TutorialButton" to="." method="_on_tutorial_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
