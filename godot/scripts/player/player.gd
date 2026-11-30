@@ -24,3 +24,7 @@ func _physics_process(_dt: float) -> void:
 	var velocity_error := target_velocity - linear_velocity
 
 	apply_central_force((velocity_error * response * mass).limit_length(max_force))
+
+
+func _queued_equip(slot: int) -> void:
+	pass # Replace with function body.

@@ -5,17 +5,21 @@ class_name UiMngr
 @onready var inventory:Control = %InventoryUIRoot
 @onready var override_ui:Control = $OverrideUI
 
+var inventory_id:int
+
 @export var controls:Array[Control]
 var active:int
 var default:int
 
 func _ready() -> void:
 	for c in controls.size():
-		if controls[c] == inventory:
+		if controls[c] == hud:
 			default = c
 			controls[c].show()
-		else:
-			controls[c].hide()
+			continue
+		elif controls[c] == inventory:
+			inventory_id = c
+		controls[c].hide()
 	set_default()
 
 func set_active_id(id:int) -> void:
@@ -37,3 +41,10 @@ func set_default() -> void:
 	controls[active].hide()
 	controls[default].show()
 	active = default
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("inventory"):
+		if active == inventory_id:
+			set_active_id(default)
+		else:
+			set_active_id(inventory_id)

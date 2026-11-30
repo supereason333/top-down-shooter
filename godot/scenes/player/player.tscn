@@ -21,9 +21,11 @@
 [ext_resource type="Texture2D" uid="uid://bie8k0hkms4ma" path="res://assets/icon.svg" id="13_kvlxm"]
 [ext_resource type="Script" uid="uid://b2p7d7j13ip1c" path="res://scripts/player/gui/misc_hud/misc_hud.gd" id="14_007i1"]
 [ext_resource type="PackedScene" uid="uid://crkd1jmyoefj1" path="res://scenes/player/gui/tooltip_panel.tscn" id="15_myrg7"]
+[ext_resource type="Script" uid="uid://bsiryp3s7kjnq" path="res://scripts/player/gui/hud_equipped_display.gd" id="16_007i1"]
 [ext_resource type="Script" uid="uid://ct5k67k8cxae2" path="res://scripts/player/gui/inventory/equipped_display.gd" id="18_lgqa7"]
 [ext_resource type="Script" uid="uid://b0ms141glek8h" path="res://scripts/item_system/class_scripts/item_filter/item_filter.gd" id="19_3j4b4"]
 [ext_resource type="Script" uid="uid://buoddtpla3ijt" path="res://scripts/player/gui/inventory/equipped_grid.gd" id="19_8ydkj"]
+[ext_resource type="Script" uid="uid://bemnat40du5to" path="res://scripts/player/gui/gui_scale_slider.gd" id="26_6cv16"]
 
 [sub_resource type="Resource" id="Resource_kvlxm"]
 script = ExtResource("4_fcs02")
@@ -327,12 +329,163 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme = ExtResource("10_gx1jg")
 
 [node name="Label" type="Label" parent="CanvasLayer/HUD" unique_id=232795483]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 text = "hud"
+
+[node name="EquippedDisplay" type="VBoxContainer" parent="CanvasLayer/HUD" unique_id=1027532466 node_paths=PackedStringArray("panels")]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -276.0
+offset_right = 468.0
+offset_bottom = -20.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 0
+script = ExtResource("16_007i1")
+panels = [NodePath("HBoxContainer/Primary"), NodePath("HBoxContainer/Secondary"), NodePath("HBoxContainer2/QE1"), NodePath("HBoxContainer2/QE2"), NodePath("HBoxContainer2/QE3")]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/HUD/EquippedDisplay" unique_id=1035097811]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Primary" type="Panel" parent="CanvasLayer/HUD/EquippedDisplay/HBoxContainer" unique_id=2078364474]
+custom_minimum_size = Vector2(256, 128)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"GridPanel"
+
+[node name="Texture" type="TextureRect" parent="CanvasLayer/HUD/EquippedDisplay/HBoxContainer/Primary" unique_id=1825808715]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/HUD/EquippedDisplay/HBoxContainer/Primary" unique_id=1126281275]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 50.0
+offset_bottom = 33.0
+text = "1"
+
+[node name="Secondary" type="Panel" parent="CanvasLayer/HUD/EquippedDisplay/HBoxContainer" unique_id=717717242]
+custom_minimum_size = Vector2(192, 128)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"GridPanel"
+
+[node name="Texture" type="TextureRect" parent="CanvasLayer/HUD/EquippedDisplay/HBoxContainer/Secondary" unique_id=1825737052]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/HUD/EquippedDisplay/HBoxContainer/Secondary" unique_id=248353271]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 50.0
+offset_bottom = 33.0
+text = "2"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/HUD/EquippedDisplay" unique_id=799280997]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="QE1" type="Panel" parent="CanvasLayer/HUD/EquippedDisplay/HBoxContainer2" unique_id=865630179]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"GridPanel"
+
+[node name="Texture" type="TextureRect" parent="CanvasLayer/HUD/EquippedDisplay/HBoxContainer2/QE1" unique_id=415060925]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/HUD/EquippedDisplay/HBoxContainer2/QE1" unique_id=117074962]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 50.0
+offset_bottom = 33.0
+text = "3"
+
+[node name="QE2" type="Panel" parent="CanvasLayer/HUD/EquippedDisplay/HBoxContainer2" unique_id=2079962406]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"GridPanel"
+
+[node name="Texture" type="TextureRect" parent="CanvasLayer/HUD/EquippedDisplay/HBoxContainer2/QE2" unique_id=1171909168]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/HUD/EquippedDisplay/HBoxContainer2/QE2" unique_id=467228714]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 50.0
+offset_bottom = 33.0
+text = "4"
+
+[node name="QE3" type="Panel" parent="CanvasLayer/HUD/EquippedDisplay/HBoxContainer2" unique_id=1174959765]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"GridPanel"
+
+[node name="Texture" type="TextureRect" parent="CanvasLayer/HUD/EquippedDisplay/HBoxContainer2/QE3" unique_id=474957220]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/HUD/EquippedDisplay/HBoxContainer2/QE3" unique_id=601064685]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 50.0
+offset_bottom = 33.0
+text = "5"
 
 [node name="InventoryUIRoot" type="Control" parent="CanvasLayer" unique_id=1589711058]
 unique_name_in_owner = true
@@ -981,6 +1134,29 @@ visible = false
 layout_mode = 2
 size_flags_vertical = 8
 
+[node name="GUIScaleSlider" type="VSlider" parent="CanvasLayer/InventoryUIRoot" unique_id=2143030157]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -115.0
+offset_right = 16.0
+offset_bottom = 115.0
+grow_vertical = 2
+min_value = 1.0
+max_value = 4.0
+step = 0.01
+value = 1.0
+script = ExtResource("26_6cv16")
+
+[node name="Label" type="Label" parent="CanvasLayer/InventoryUIRoot/GUIScaleSlider" unique_id=1396998668]
+layout_mode = 0
+offset_left = 40.0
+offset_right = 112.0
+offset_bottom = 23.0
+rotation = 1.5707964
+text = "GUI scale: 1.0"
+
 [node name="OverrideUI" type="Control" parent="CanvasLayer" unique_id=1436547314]
 visible = false
 layout_mode = 3
@@ -999,7 +1175,12 @@ mouse_filter = 2
 [connection signal="gui_input" from="CanvasLayer/InventoryUIRoot/BodyEquipped/HBox/ClearPanel/MouseCatcher" to="CanvasLayer/InventoryUIRoot/BodyEquipped" method="_mouse_catcher_gui_input"]
 [connection signal="mouse_entered" from="CanvasLayer/InventoryUIRoot/BodyEquipped/HBox/ClearPanel/MouseCatcher" to="CanvasLayer/InventoryUIRoot/BodyEquipped/HBox/TooltipPanel" method="show"]
 [connection signal="mouse_exited" from="CanvasLayer/InventoryUIRoot/BodyEquipped/HBox/ClearPanel/MouseCatcher" to="CanvasLayer/InventoryUIRoot/BodyEquipped/HBox/TooltipPanel" method="hide"]
+[connection signal="equipped_changed" from="CanvasLayer/InventoryUIRoot/LLower/PanelContainer/Equipped" to="CanvasLayer/HUD/EquippedDisplay" method="_equipped_changed"]
+[connection signal="item_added" from="CanvasLayer/InventoryUIRoot/LLower/PanelContainer/Equipped" to="CanvasLayer/HUD/EquippedDisplay" method="_item_added"]
+[connection signal="item_removed" from="CanvasLayer/InventoryUIRoot/LLower/PanelContainer/Equipped" to="CanvasLayer/HUD/EquippedDisplay" method="_item_removed"]
 [connection signal="mouse_entered" from="CanvasLayer/InventoryUIRoot/LLower/PanelContainer/Equipped" to="CanvasLayer/InventoryUIRoot/LLower/TooltipPanel" method="show"]
 [connection signal="mouse_exited" from="CanvasLayer/InventoryUIRoot/LLower/PanelContainer/Equipped" to="CanvasLayer/InventoryUIRoot/LLower/TooltipPanel" method="hide"]
+[connection signal="queued_equip" from="CanvasLayer/InventoryUIRoot/LLower/PanelContainer/Equipped" to="CanvasLayer/HUD/EquippedDisplay" method="_queued_equip"]
+[connection signal="drag_ended" from="CanvasLayer/InventoryUIRoot/GUIScaleSlider" to="CanvasLayer/InventoryUIRoot/GUIScaleSlider" method="_on_drag_ended"]
 
 [editable path="Rotate/Y Bot"]
