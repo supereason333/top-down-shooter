@@ -1,8 +1,21 @@
 # Top down shooter game
 
-It is suppose to be a top down extraction shooter esque game made in godot where you explore procedually generated levels with enemies and loot.
+It is suppose to be a top down extraction shooter esque game. This was made for Hack Club's Terra
 
-## TODO
+## How to run game
+
+To play, you can play the webexport on my Itch.io https://supereason333.itch.io/top-down-shooter-3d. Playing the downloaded versions, the windows version may give a windows defender warning and the macos one needs you to go into the setting to click "allow anyways" in the security page because it dosent have notarization.
+
+## Controls
+
+- WASD - move
+- Click - Use item
+- F - Interact
+- E - Inventory
+- 1, 2, 3, 4, 5 - Switches equipped item 
+- ESC - Pause
+
+## TODO (not very up to date)
 
 - Make item system
   - Consumables
