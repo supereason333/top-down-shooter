@@ -1,6 +1,6 @@
 # Top down shooter game
 
-It is suppose to be a top down extraction shooter esque game. This was made for Hack Club's Terra
+It is suppose to be a top down extraction shooter esque game. This was made for Hack Club's Terra. I decided to make this as a improved version of the 2d version which I thought wasnt that good.
 
 ## How to run game
 
