@@ -1,13 +1,12 @@
 extends Camera3D
 
-signal raycast_collision_updated(pos:Vector3)
-
 @export var target:Node3D
 @export var max_follow_speed := 10.0
 @export var max_distance := 10.0
 @export var follow_response := 10.0
 
 @onready var mouse_raycast:RayCast3D = $MouseRay
+@onready var select_raycast:RayCast3D = $SelectRay
 @onready var mouse_marker:Node3D = $MouseMarker
 
 var mouse_raycast_depth := 10.0
@@ -63,3 +62,4 @@ func _unhandled_input(event: InputEvent) -> void:
 			-mouse_raycast_depth,
 			pos.y
 		)
+		select_raycast.target_position = mouse_raycast.target_position

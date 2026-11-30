@@ -1,21 +1,32 @@
 extends Control
 class_name MiscHUD
 
-@onready var mouse_follow:Control = $MouseFollow
-@onready var name_label:Label = $MouseFollow/PanelContainer/MarginContainer/VBox/NameLabel
-@onready var mass_label:Label = $MouseFollow/PanelContainer/MarginContainer/VBox/MassLabel
+@onready var tabs:TabContainer = %MouseDispTabs
+@onready var item_hover:Control = $ItemHover
+
+@onready var pickup_name_label:Label = $ItemHover/PanelContainer/MarginContainer/MouseDispTabs/ItemDisplay/NameLabel
+@onready var pickup_mass_label:Label = $ItemHover/PanelContainer/MarginContainer/MouseDispTabs/ItemDisplay/MassLabel
+
+@onready var interact_label:Label = $ItemHover/PanelContainer/MarginContainer/MouseDispTabs/InteractDisplay
 
 var hovered:Object
 
 func _process(_delta: float) -> void:
 	if !hovered:
-		mouse_follow.visible = false
+		item_hover.visible = false
 		return
 
+	item_hover.visible = true
+	item_hover.position = get_local_mouse_position()
+
 	if hovered is ItemPickup:
-		mouse_follow.visible = true
-		mouse_follow.position = get_local_mouse_position()
-		name_label.text = hovered.item.display_name
-		mass_label.text = "%s Kg" % (hovered.item.net_mass if hovered.item is ContainerItem else hovered.item.mass)
+		tabs.current_tab = 0
+
+		pickup_name_label.text = hovered.item.display_name
+		pickup_mass_label.text = "%s Kg" % (hovered.item.net_mass if hovered.item is ContainerItem else hovered.item.mass)
+	elif hovered is Interact3D:
+		tabs.current_tab = 1
+
+		interact_label.text = hovered.component_name
 	else:
-		mouse_follow.visible = false
+		item_hover.visible = false
