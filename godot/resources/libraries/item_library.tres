@@ -13,6 +13,8 @@
 [ext_resource type="Script" uid="uid://duuvryyvvhlc8" path="res://scripts/item_system/class_scripts/container_item.gd" id="8_xmsor"]
 [ext_resource type="Texture2D" uid="uid://q740ifxycg6f" path="res://assets/not_final/prob_copyrighted_stuff/tool_belt.jpg" id="11_d7p1t"]
 [ext_resource type="PackedScene" uid="uid://5bmqhbrvolnu" path="res://scenes/items/consumable_test.tscn" id="12_qlpoh"]
+[ext_resource type="Texture2D" uid="uid://dqsnt0m8nuwhd" path="res://assets/not_final/prob_copyrighted_stuff/brick.jpg" id="13_vvl67"]
+[ext_resource type="PackedScene" uid="uid://dy78lold70hbn" path="res://scenes/items/bick_item.tscn" id="14_e80q0"]
 
 [sub_resource type="Resource" id="Resource_v115c"]
 script = ExtResource("1_jhwnd")
@@ -113,6 +115,19 @@ script = ExtResource("1_p8ygr")
 display_name = "Consumable"
 metadata/_custom_type_script = "uid://buhxri6bk3fob"
 
+[sub_resource type="Resource" id="Resource_cbgt7"]
+script = ExtResource("1_jhwnd")
+id = &"brick"
+item_scene = ExtResource("14_e80q0")
+inventory_icon = ExtResource("13_vvl67")
+metadata/_custom_type_script = "uid://cbjx6e4un0qvh"
+
+[sub_resource type="Resource" id="Resource_gof04"]
+script = ExtResource("1_p8ygr")
+display_name = "Brick"
+mass = 1.0
+metadata/_custom_type_script = "uid://buhxri6bk3fob"
+
 [resource]
 script = ExtResource("2_0qfbg")
 lib = Dictionary[ExtResource("1_jhwnd"), ExtResource("1_p8ygr")]({
@@ -121,6 +136,7 @@ SubResource("Resource_xmsor"): SubResource("Resource_vvl67"),
 SubResource("Resource_d7p1t"): SubResource("Resource_e80q0"),
 SubResource("Resource_dneyk"): SubResource("Resource_vfdf0"),
 SubResource("Resource_3re0p"): SubResource("Resource_yjoqh"),
-SubResource("Resource_k4sn5"): SubResource("Resource_xyxbi")
+SubResource("Resource_k4sn5"): SubResource("Resource_xyxbi"),
+SubResource("Resource_cbgt7"): SubResource("Resource_gof04")
 })
 metadata/_custom_type_script = "uid://bt51drjury4kt"

@@ -54,6 +54,8 @@ func _viewport_size_changed() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
+		if !get_viewport().get_visible_rect().has_point(event.position): return
+
 		var d:Vector2 = event.position - viewport_size / 2.0
 		var pos:Vector2 = (Vector2(d.x, d.y) / view_depth) * mouse_raycast_depth
 

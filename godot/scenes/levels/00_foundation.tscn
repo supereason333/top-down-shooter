@@ -43,6 +43,9 @@ size = Vector3(0.2, 4, 4.87)
 [sub_resource type="BoxShape3D" id="BoxShape3D_qy0y1"]
 size = Vector3(0.2, 4, 4.87)
 
+[sub_resource type="QuadMesh" id="QuadMesh_to3vw"]
+size = Vector2(5.54, 10)
+
 [node name="World" type="Node3D" unique_id=694485405]
 script = ExtResource("1_45v46")
 
@@ -51,18 +54,6 @@ script = ExtResource("2_sxgak")
 
 [node name="ItemDrops" type="Node3D" parent="." unique_id=89572475]
 script = ExtResource("3_to3vw")
-
-[node name="ItemPickup" parent="ItemDrops" unique_id=19798014 instance=ExtResource("4_sxgak")]
-transform = Transform3D(0.72162694, -0.29859784, 0.62457496, 0.38234478, 0.92401975, 0, -0.5771196, 0.23880297, 0.78096485, 3.8451424, 1, 2.245115)
-preloaded_item = &"toolbelt"
-
-[node name="ItemPickup2" parent="ItemDrops" unique_id=473827570 instance=ExtResource("4_sxgak")]
-transform = Transform3D(0.73061687, 0.57823604, 0.36310062, -0.3648725, 0.7801386, -0.50818485, -0.5771196, 0.23880297, 0.78096485, 3.4662626, 1.7700791, 2.0866745)
-preloaded_item = &"gun"
-
-[node name="ItemPickup3" parent="ItemDrops" unique_id=1484851907 instance=ExtResource("4_sxgak")]
-transform = Transform3D(0.73061687, 0.57823604, 0.36310062, -0.3648725, 0.7801386, -0.50818485, -0.5771196, 0.23880297, 0.78096485, 1.9526076, 1.7700791, 2.0866745)
-preloaded_item = &"consumable"
 
 [node name="Floor" type="StaticBody3D" parent="." unique_id=1987553671]
 visible = false
@@ -133,5 +124,104 @@ visible = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StartRoom/Walls/MeshInstance3D6/StaticBody3D" unique_id=1472178855]
 shape = SubResource("BoxShape3D_qy0y1")
 
-[node name="Door" parent="." unique_id=1350458795 instance=ExtResource("6_to3vw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46909463, 1, -5.011163)
+[node name="Label3D" type="Label3D" parent="StartRoom" unique_id=101934998]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -2.2317939, -1.9528533, 1.1969265)
+text = "Pick up these items, use 'F'"
+
+[node name="Door" parent="StartRoom" unique_id=1350458795 instance=ExtResource("6_to3vw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4690948, -1, -5.011163)
+
+[node name="ItemPickup" parent="StartRoom" unique_id=19798014 instance=ExtResource("4_sxgak")]
+transform = Transform3D(0.72162694, -0.29859784, 0.62457496, 0.38234478, 0.92401975, 0, -0.5771196, 0.23880297, 0.78096485, -1.1548576, -1, 2.245115)
+preloaded_item = &"toolbelt"
+
+[node name="ItemPickup2" parent="StartRoom" unique_id=473827570 instance=ExtResource("4_sxgak")]
+transform = Transform3D(0.73061687, 0.57823604, 0.36310062, -0.3648725, 0.7801386, -0.50818485, -0.5771196, 0.23880297, 0.78096485, -1.5337374, -0.22992086, 2.0866745)
+preloaded_item = &"gun"
+
+[node name="ItemPickup3" parent="StartRoom" unique_id=1484851907 instance=ExtResource("4_sxgak")]
+transform = Transform3D(0.73061687, 0.57823604, 0.36310062, -0.3648725, 0.7801386, -0.50818485, -0.5771196, 0.23880297, 0.78096485, -3.0473924, -0.22992086, 2.0866745)
+preloaded_item = &"consumable"
+
+[node name="FirstRoom" type="Node3D" parent="." unique_id=392493439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
+[node name="Floor" type="MeshInstance3D" parent="FirstRoom" unique_id=1472461488]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("QuadMesh_to3vw")
+
+[node name="Walls" type="Node3D" parent="FirstRoom" unique_id=293962882]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="FirstRoom/Walls" unique_id=1942937724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8153672, 2, 0)
+mesh = SubResource("BoxMesh_sxgak")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="FirstRoom/Walls/MeshInstance3D2" unique_id=1284638336]
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FirstRoom/Walls/MeshInstance3D2/StaticBody3D" unique_id=1841302350]
+shape = SubResource("BoxShape3D_sxgak")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="FirstRoom/Walls" unique_id=1998073084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.870551, 2, 0)
+mesh = SubResource("BoxMesh_sxgak")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="FirstRoom/Walls/MeshInstance3D3" unique_id=1580910882]
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FirstRoom/Walls/MeshInstance3D3/StaticBody3D" unique_id=2003972531]
+shape = SubResource("BoxShape3D_sxgak")
+
+[node name="ItemPickup" parent="FirstRoom" unique_id=1466193665 instance=ExtResource("4_sxgak")]
+transform = Transform3D(0.72162694, -0.29859784, 0.62457496, 0.38234478, 0.92401975, 0, -0.5771196, 0.23880297, 0.78096485, 1.1360431, 0.7360444, 2.9319324)
+preloaded_item = &"toolbelt"
+
+[node name="ItemPickup2" parent="FirstRoom" unique_id=1954327246 instance=ExtResource("4_sxgak")]
+transform = Transform3D(0.72162694, -0.29859784, 0.62457496, 0.38234478, 0.92401975, 0, -0.5771196, 0.23880297, 0.78096485, -1.3240857, 0.73604393, -2.7280807)
+preloaded_item = &"brick"
+
+[node name="ItemPickup3" parent="FirstRoom" unique_id=1248839719 instance=ExtResource("4_sxgak")]
+transform = Transform3D(0.72162694, -0.29859784, 0.62457496, 0.38234478, 0.92401975, 0, -0.5771196, 0.23880297, 0.78096485, -1.3240857, 1.8208525, -2.7280807)
+preloaded_item = &"brick"
+
+[node name="ItemPickup4" parent="FirstRoom" unique_id=464743408 instance=ExtResource("4_sxgak")]
+transform = Transform3D(0.72162694, -0.29859784, 0.62457496, 0.38234478, 0.92401975, 0, -0.5771196, 0.23880297, 0.78096485, -1.3240857, 2.4204543, -2.7280807)
+preloaded_item = &"brick"
+
+[node name="ItemPickup5" parent="FirstRoom" unique_id=580228640 instance=ExtResource("4_sxgak")]
+transform = Transform3D(0.72162694, -0.29859784, 0.62457496, 0.38234478, 0.92401975, 0, -0.5771196, 0.23880297, 0.78096485, -1.3240857, 2.9253976, -2.7280807)
+preloaded_item = &"brick"
+
+[node name="ItemPickup6" parent="FirstRoom" unique_id=1792837654 instance=ExtResource("4_sxgak")]
+transform = Transform3D(0.72162694, -0.29859784, 0.62457496, 0.38234478, 0.92401975, 0, -0.5771196, 0.23880297, 0.78096485, -1.3165827, 2.9253974, -1.6195354)
+preloaded_item = &"brick"
+
+[node name="ItemPickup7" parent="FirstRoom" unique_id=1084460375 instance=ExtResource("4_sxgak")]
+transform = Transform3D(0.72162694, -0.29859784, 0.62457496, 0.38234478, 0.92401975, 0, -0.5771196, 0.23880297, 0.78096485, -0.7771776, 2.9253974, -1.6195354)
+preloaded_item = &"brick"
+
+[node name="ItemPickup8" parent="FirstRoom" unique_id=515125452 instance=ExtResource("4_sxgak")]
+transform = Transform3D(0.72162694, -0.29859784, 0.62457496, 0.38234478, 0.92401975, 0, -0.5771196, 0.23880297, 0.78096485, -0.7771776, 2.1672442, -1.6195354)
+preloaded_item = &"brick"
+
+[node name="ItemPickup9" parent="FirstRoom" unique_id=2089110329 instance=ExtResource("4_sxgak")]
+transform = Transform3D(0.72162694, -0.29859784, 0.62457496, 0.38234478, 0.92401975, 0, -0.5771196, 0.23880297, 0.78096485, -1.5784891, 2.1672442, -1.6195354)
+preloaded_item = &"brick"
+
+[node name="ItemPickup10" parent="FirstRoom" unique_id=1593414093 instance=ExtResource("4_sxgak")]
+transform = Transform3D(0.72162694, -0.29859784, 0.62457496, 0.38234478, 0.92401975, 0, -0.5771196, 0.23880297, 0.78096485, -1.5784891, 1.5025969, -1.6195354)
+preloaded_item = &"brick"
+
+[node name="ItemPickup11" parent="FirstRoom" unique_id=444172349 instance=ExtResource("4_sxgak")]
+transform = Transform3D(0.72162694, -0.29859784, 0.62457496, 0.38234478, 0.92401975, 0, -0.5771196, 0.23880297, 0.78096485, -1.5784891, 0.39453316, -1.6195354)
+preloaded_item = &"brick"
+
+[node name="Label3D" type="Label3D" parent="FirstRoom" unique_id=873560114]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.0779538, 0.030431151, 2.1903386)
+text = "Pick up this tool belt, you can store items
+in it, press 'E' for inventory"
+
+[node name="Label3D2" type="Label3D" parent="FirstRoom" unique_id=2145530946]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.89283633, 0.030431151, -2.4154768)
+text = "Drag and right click to drop items
+you dont want"

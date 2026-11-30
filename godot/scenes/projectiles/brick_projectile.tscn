@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cw3t202lvqvmt"]
+
+[ext_resource type="Script" uid="uid://hs5dk5aynj2c" path="res://scripts/projectile_system/projectiles/brick_projectile.gd" id="1_cgt5u"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cgt5u"]
+size = Vector3(0.078, 0.07, 0.255)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cgt5u"]
+size = Vector3(0.078, 0.07, 0.255)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_85of4"]
+albedo_color = Color(0.95891744, 0.4565062, 0.30415618, 1)
+
+[node name="BrickProjectile" type="Node3D" unique_id=297178763]
+script = ExtResource("1_cgt5u")
+metadata/_custom_type_script = "uid://bccvsiv527rng"
+
+[node name="Body" type="RigidBody3D" parent="." unique_id=1866258223]
+transform = Transform3D(-0.99999994, 0, 0, 0, 1, 0, 0, 0, -0.99999994, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body" unique_id=181327129]
+shape = SubResource("BoxShape3D_cgt5u")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Body" unique_id=1013587113]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
+mesh = SubResource("BoxMesh_cgt5u")
+surface_material_override/0 = SubResource("StandardMaterial3D_85of4")
+
+[node name="Label3D" type="Label3D" parent="Body" unique_id=318112458]
+transform = Transform3D(0, 0.99999994, 4.3711385e-08, 4.3711385e-08, -4.3711385e-08, 1, 0.99999994, 0, -4.3711378e-08, 0, 0.03633167, 0)
+pixel_size = 0.002
+text = "brick"

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cf5ybxpeitdgx" path="res://scripts/projectile_system/class_scripts/projectile_library.gd" id="2_c5877"]
 [ext_resource type="PackedScene" uid="uid://cfi65pammou1x" path="res://scenes/projectiles/static_projectile.tscn" id="2_e5may"]
 [ext_resource type="PackedScene" uid="uid://dougbhd3e55wr" path="res://scenes/projectiles/bullet_ray_projectile.tscn" id="3_e5may"]
+[ext_resource type="PackedScene" uid="uid://cw3t202lvqvmt" path="res://scenes/projectiles/brick_projectile.tscn" id="4_ocgre"]
 
 [sub_resource type="Resource" id="Resource_ocgre"]
 script = ExtResource("1_ex5f7")
@@ -19,7 +20,14 @@ id = &"bullet_ray"
 scene = ExtResource("3_e5may")
 metadata/_custom_type_script = "uid://d2x221ub3jmfl"
 
+[sub_resource type="Resource" id="Resource_e5may"]
+script = ExtResource("1_ex5f7")
+name = "Brick"
+id = &"brick"
+scene = ExtResource("4_ocgre")
+metadata/_custom_type_script = "uid://d2x221ub3jmfl"
+
 [resource]
 script = ExtResource("2_c5877")
-lib = Array[ExtResource("1_ex5f7")]([SubResource("Resource_ocgre"), SubResource("Resource_x11dr")])
+lib = Array[ExtResource("1_ex5f7")]([SubResource("Resource_ocgre"), SubResource("Resource_x11dr"), SubResource("Resource_e5may")])
 metadata/_custom_type_script = "uid://cf5ybxpeitdgx"

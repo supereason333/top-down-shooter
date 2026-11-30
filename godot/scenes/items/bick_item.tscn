@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dy78lold70hbn"]
+
+[ext_resource type="Script" uid="uid://btalvs7glt8f5" path="res://scripts/item_system/item_scripts/bick_item.gd" id="1_hu4cb"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_hu4cb"]
+size = Vector3(0.078, 0.07, 0.255)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oxt3y"]
+albedo_color = Color(0.95891744, 0.4565062, 0.30415618, 1)
+
+[node name="BickItem" type="Node3D" unique_id=505756968]
+script = ExtResource("1_hu4cb")
+metadata/_custom_type_script = "uid://t6qe7ekghr3e"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=893559941]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 0, 0)
+mesh = SubResource("BoxMesh_hu4cb")
+surface_material_override/0 = SubResource("StandardMaterial3D_oxt3y")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=882612558]
+transform = Transform3D(0.70710677, 0.70710677, 0, 4.371139e-08, -4.371139e-08, 1, 0.70710677, -0.70710677, -6.181724e-08, 0, 0.03633167, 0)
+pixel_size = 0.002
+text = "brick"
