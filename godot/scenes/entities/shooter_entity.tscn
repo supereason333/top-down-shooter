@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://g8ubi13pqlu1"]
+
+[ext_resource type="Script" uid="uid://bdy87e70miun1" path="res://scripts/entities/class_scripts/entity_base.gd" id="1_5c0kx"]
+[ext_resource type="Script" uid="uid://cjrxwvijmmq2n" path="res://scripts/entities/class_scripts/basic_health.gd" id="2_tl10f"]
+[ext_resource type="Script" uid="uid://upu8cw0io434" path="res://scripts/entities/components/movement.gd" id="3_2didg"]
+[ext_resource type="Script" uid="uid://qj12oubyui3n" path="res://scripts/entities/components/entity_ai.gd" id="4_ecdfp"]
+[ext_resource type="PackedScene" uid="uid://cqqjcbind44ch" path="res://scenes/entities/components/entity_weapon_holder.tscn" id="5_ecdfp"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hp4lv"]
+radius = 0.28271484
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_2didg"]
+radius = 0.283
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ecdfp"]
+albedo_color = Color(1, 0.46666667, 0.45490196, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ry4vq"]
+size = Vector3(0.2, 0.2, 0.2)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_annch"]
+radius = 10.0
+
+[node name="ShooterEntity" type="RigidBody3D" unique_id=109287566]
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+script = ExtResource("1_5c0kx")
+metadata/_custom_type_script = "uid://bdy87e70miun1"
+
+[node name="BasicHealth" type="Node" parent="." unique_id=2004659380]
+script = ExtResource("2_tl10f")
+metadata/_custom_type_script = "uid://cjrxwvijmmq2n"
+
+[node name="Movement" type="Node" parent="." unique_id=1970217409]
+script = ExtResource("3_2didg")
+
+[node name="EntityAI" type="Node" parent="." unique_id=325248145 node_paths=PackedStringArray("vision_area", "sight_raycast", "aim_raycast", "movement", "heading_rotate", "weapon_holder")]
+script = ExtResource("4_ecdfp")
+vision_area = NodePath("../PlayerDetect")
+sight_raycast = NodePath("../VisionRaycast")
+aim_raycast = NodePath("../Rotate/AimRaycast")
+movement = NodePath("../Movement")
+heading_rotate = NodePath("../Rotate")
+weapon_holder = NodePath("../Rotate/EntityWeaponHolder")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=429128135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_hp4lv")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1478209940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_2didg")
+surface_material_override/0 = SubResource("StandardMaterial3D_ecdfp")
+
+[node name="Rotate" type="Node3D" parent="." unique_id=1654545608]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rotate" unique_id=182388753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9623102, -0.34728432)
+mesh = SubResource("BoxMesh_ry4vq")
+
+[node name="AimRaycast" type="RayCast3D" parent="Rotate" unique_id=1418617816]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6729835, 0)
+target_position = Vector3(0, 0, -10)
+collision_mask = 10
+
+[node name="EntityWeaponHolder" parent="Rotate" unique_id=48695689 instance=ExtResource("5_ecdfp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1480173, -0.6369064)
+preload_weapon = &"gun"
+shoot_interval = 1.0
+
+[node name="PlayerDetect" type="Area3D" parent="." unique_id=1007635228]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerDetect" unique_id=1110684991]
+shape = SubResource("SphereShape3D_annch")
+
+[node name="VisionRaycast" type="RayCast3D" parent="." unique_id=1161752509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6729835, 0)
+collision_mask = 10

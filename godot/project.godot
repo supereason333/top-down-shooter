@@ -112,6 +112,7 @@ pause={
 3d_physics/layer_1="physics general"
 3d_physics/layer_2="player"
 3d_physics/layer_3="select"
+3d_physics/layer_4="vision block"
 
 [physics]
 

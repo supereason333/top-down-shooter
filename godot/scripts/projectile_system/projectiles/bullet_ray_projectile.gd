@@ -31,7 +31,8 @@ func _physics_process(_delta: float) -> void:
 
 	var collider:Object = result[&"collider"]
 	if collider is Entity3D:
-		collider.health.update_health(-30)
+		if collider.health:
+			collider.health.update_health(-30)
 
 	var hit_position:Vector3 = result[&"position"]
 

@@ -98,6 +98,10 @@ metadata/_custom_type_script = "uid://ukpbupg5i0g4"
 radius = 0.20800781
 height = 1.7583008
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_28m0y"]
+radius = 0.08
+height = 0.64
+
 [sub_resource type="SphereMesh" id="SphereMesh_gmlin"]
 radius = 0.05
 height = 0.1
@@ -150,12 +154,13 @@ script = ExtResource("6_ioxgp")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=246572661]
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8967885, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17825949, 0)
 visible = false
 shape = SubResource("CapsuleShape3D_dovo2")
 
 [node name="Rotate" type="Node3D" parent="." unique_id=45177311]
 physics_interpolation_mode = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.075048, 0)
 script = ExtResource("2_p47bc")
 
 [node name="Y Bot" parent="Rotate" unique_id=1229216924 instance=ExtResource("1_8afob")]
@@ -250,6 +255,14 @@ bones/61/position = Vector3(9.7144515e-17, 0.4059944, 2.6714742e-16)
 bones/62/position = Vector3(-2.9143354e-16, 0.42099023, -6.2450045e-16)
 bones/63/position = Vector3(1.3877788e-17, 0.1572156, 1.3877788e-17)
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rotate/Y Bot" unique_id=234281811]
+transform = Transform3D(1, -5.036977e-09, 1.4522783e-10, 5.036977e-09, 0.9983388, -0.0576163, 1.4522783e-10, 0.0576163, 0.9983388, 0.095263384, 1.231501, -0.23018028)
+mesh = SubResource("CapsuleMesh_28m0y")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Rotate/Y Bot" unique_id=1067216462]
+transform = Transform3D(0.99999315, -0.0008738635, -0.003598945, 0.0006632913, 0.99831057, -0.05810059, 0.0036436366, 0.05809781, 0.99830425, -0.09820948, 1.231501, -0.23018031)
+mesh = SubResource("CapsuleMesh_28m0y")
+
 [node name="ItemEquip" type="Node3D" parent="Rotate" unique_id=2097747937]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0963821, -0.29248482)
@@ -268,7 +281,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1770958, -0.87408435)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1944815126 node_paths=PackedStringArray("target")]
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 7.0129585, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5.9379106, 0)
 top_level = true
 script = ExtResource("3_gmlin")
 target = NodePath("..")
@@ -277,11 +290,13 @@ max_distance = 1.0
 
 [node name="MouseRay" type="RayCast3D" parent="Camera3D" unique_id=310878212]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+visible = false
 target_position = Vector3(0, -10, 0)
 script = ExtResource("11_cnsyf")
 
 [node name="SelectRay" type="RayCast3D" parent="Camera3D" unique_id=1239799914]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+visible = false
 target_position = Vector3(0, -10, 0)
 collision_mask = 4
 collide_with_areas = true
@@ -1241,7 +1256,7 @@ offset_bottom = 72.0
 text = "paused"
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1034760354]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0901006, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015052676, 0)
 light_energy = 0.406
 omni_range = 5.205
 omni_attenuation = 2.158

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cqqjcbind44ch"]
+
+[ext_resource type="Script" uid="uid://byeuayju2ejkh" path="res://scripts/entities/components/entity_weapon_holder.gd" id="1_41pfb"]
+
+[node name="EntityWeaponHolder" type="Node3D" unique_id=48695689]
+script = ExtResource("1_41pfb")
+
+[node name="ShootTimer" type="Timer" parent="." unique_id=1235448973]
+
+[connection signal="timeout" from="ShootTimer" to="." method="_shoot_timeout"]

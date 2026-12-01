@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://cwxubrqq2efdg" path="res://scripts/world/item_drops.gd" id="3_qfnet"]
 [ext_resource type="PackedScene" uid="uid://bbtlv40mjnrgo" path="res://scenes/item_stuff/item_pickup.tscn" id="4_k0juu"]
 [ext_resource type="PackedScene" uid="uid://csq18umm7ox43" path="res://scenes/entities/test_entity.tscn" id="5_71j4m"]
+[ext_resource type="PackedScene" uid="uid://g8ubi13pqlu1" path="res://scenes/entities/shooter_entity.tscn" id="7_i7141"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gv5m4"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -68,10 +69,12 @@ environment = SubResource("Environment_fj7yv")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1026246458]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_energy = 0.01
 shadow_enabled = true
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1617912817]
 visible = false
+collision_layer = 9
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=989370603]
 shape = SubResource("WorldBoundaryShape3D_tlwt5")
@@ -81,12 +84,14 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0
 mesh = SubResource("QuadMesh_pkg7o")
 
 [node name="Player" parent="." unique_id=363198349 instance=ExtResource("1_f3sb7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1681566, 0)
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1225929576]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.300389, 1, -2.3312807)
 mesh = SubResource("BoxMesh_nnsk1")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D2" unique_id=1705266913]
+collision_layer = 9
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D2/StaticBody3D" unique_id=1091521318]
 shape = SubResource("BoxShape3D_nnsk1")
@@ -96,3 +101,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4107757, 0, -4.3842297)
 
 [node name="Entity3D2" parent="." unique_id=1072357076 instance=ExtResource("5_71j4m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7878115, 2.2629008, -4.4373264)
+
+[node name="ShooterEntity" parent="." unique_id=109287566 instance=ExtResource("7_i7141")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.007697, 0, -3.281519)
