@@ -6,6 +6,8 @@ signal consumed
 signal remove_blocked
 signal remove_unblocked
 
+var item_owner:Node
+
 ## When first instantiated, loads state
 func _load_from_data(_data:ItemData):
 	pass

@@ -2,6 +2,7 @@ extends RigidBody3D
 class_name Player
 
 @onready var player_rotate:Node3D = $Rotate
+@onready var health_component:BasicHealth = $Health
 
 @export var sens := 0.001
 @export var walk_speed := 10.0

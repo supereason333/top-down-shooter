@@ -265,7 +265,7 @@ mesh = SubResource("CapsuleMesh_28m0y")
 
 [node name="ItemEquip" type="Node3D" parent="Rotate" unique_id=2097747937]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0963821, -0.29248482)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27214813, 1.0963821, -0.21558402)
 script = ExtResource("7_8ydkj")
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Rotate/ItemEquip" unique_id=588962805]
@@ -375,7 +375,6 @@ text = "name of interact"
 metadata/_tab_index = 1
 
 [node name="HUD" type="Control" parent="CanvasLayer" unique_id=1908987801]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -541,8 +540,14 @@ offset_right = 50.0
 offset_bottom = 33.0
 text = "5"
 
+[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer/HUD" unique_id=1415412148]
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 27.0
+
 [node name="InventoryUIRoot" type="Control" parent="CanvasLayer" unique_id=1589711058]
 unique_name_in_owner = true
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

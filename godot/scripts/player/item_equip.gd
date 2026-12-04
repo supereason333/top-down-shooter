@@ -14,8 +14,10 @@ func force_equip(new:ItemData):
 
 	item = new
 	instance = Global.item_lib.get_new_instance(new.id)
+	await get_tree().process_frame
 	if instance:
 		instance._load_from_data(item)
+		instance.item_owner = owner
 		add_child(instance)
 
 		instance.remove_blocked.connect(remove_blocked.emit)
@@ -30,6 +32,7 @@ func equip_item(new:ItemData) -> bool:
 	instance = Global.item_lib.get_new_instance(new.id)
 	if instance:
 		instance._load_from_data(item)
+		instance.item_owner = owner
 		add_child(instance)
 
 		instance.remove_blocked.connect(remove_blocked.emit)

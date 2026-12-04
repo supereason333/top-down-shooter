@@ -20,4 +20,5 @@ func _item_input(event:InputEvent):
 			if !collision_detection.get_overlapping_bodies().is_empty():
 				# print(collision_detection.get_overlapping_bodies())
 				return	# gun inside wall, cant fire
-			Global.projectile_mngr.register_new_default("bullet_ray", bullet_origin.global_transform)
+			var friendly := true if item_owner is Player else false
+			Global.projectile_mngr.register_new_default("bullet_ray", bullet_origin.global_transform, friendly)

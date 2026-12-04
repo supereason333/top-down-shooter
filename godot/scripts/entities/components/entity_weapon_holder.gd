@@ -19,6 +19,8 @@ func _ready() -> void:
 	item_instance = Global.item_lib.get_new_instance(preload_weapon)
 	item_instance._load_from_data(item_data)
 
+	item_instance.item_owner = owner
+
 	add_child(item_instance)
 
 func start_attacking() -> void:

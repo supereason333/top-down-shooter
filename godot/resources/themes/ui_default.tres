@@ -36,6 +36,7 @@ EquipMarkerPanel/base_type = &"Panel"
 EquipMarkerPanel/styles/panel = SubResource("StyleBoxFlat_johbd")
 GridPanel/base_type = &"Panel"
 GridPanel/styles/panel = SubResource("StyleBoxFlat_7suek")
+HealthBar/base_type = &"ProgressBar"
 HoverButtonPanel/base_type = &"PanelContainer"
 HoverButtonPanel/styles/panel = SubResource("StyleBoxFlat_s8dbs")
 InventoryGrid/base_type = &"GridContainer"
