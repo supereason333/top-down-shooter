@@ -8,6 +8,7 @@ class_name EntityAIComponent
 @export var heading_rotate:Node3D
 @export var weapon_holder:EntityWeaponHolder
 @export var sec_before_shoot := 0.1	# time before start shooting when has clear shot
+@export var chase_radius := 7.0		# distance to player above, will move towards player
 
 @export var max_turn_speed := 3
 
@@ -57,7 +58,10 @@ func _on_body_exited(body: Node3D) -> void:
 		set_physics_process(false)
 
 func _physics_process(delta: float) -> void:
-	if !player: return
+	if !player:
+		set_process(false)
+		set_physics_process(false)
+		return
 
 	var raycast_to_player := player.global_position - sight_raycast.global_position
 	sight_raycast.target_position = raycast_to_player
@@ -69,6 +73,20 @@ func _physics_process(delta: float) -> void:
 	else:
 		has_line_of_sight = false
 
+	var dist_to_player_sq := (player_last_seen - sight_raycast.global_position).length_squared()
+
+	if dist_to_player_sq > chase_radius * chase_radius:
+		chase_ai(delta)
+	else:
+		shoot_ai(delta)
+
+	# if !aimed_at_player:
+	# 	return
+
+	# stuff
+
+func shoot_ai(delta: float) -> void:
+	movement.stop()
 	var aim_collider := aim_raycast.get_collider()
 	if aim_collider is Player:
 		aimed_at_player = true
@@ -80,10 +98,12 @@ func _physics_process(delta: float) -> void:
 		before_shoot_timer.stop()
 		stop_shooting()
 
-	if !aimed_at_player:
-		return
+func chase_ai(_delta: float) -> void:
+	movement.set_target(player_last_seen)
 
-	# stuff
+
+
+
 
 func start_shooting() -> void:
 	if can_shoot: return

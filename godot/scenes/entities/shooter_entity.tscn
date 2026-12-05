@@ -19,13 +19,14 @@ albedo_color = Color(1, 0.46666667, 0.45490196, 1)
 size = Vector3(0.2, 0.2, 0.2)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_annch"]
-radius = 10.0
+radius = 20.0
 
-[node name="ShooterEntity" type="RigidBody3D" unique_id=109287566]
+[node name="ShooterEntity" type="RigidBody3D" unique_id=109287566 node_paths=PackedStringArray("health")]
 axis_lock_angular_x = true
 axis_lock_angular_y = true
 axis_lock_angular_z = true
 script = ExtResource("1_5c0kx")
+health = NodePath("BasicHealth")
 metadata/_custom_type_script = "uid://bdy87e70miun1"
 
 [node name="BasicHealth" type="Node" parent="." unique_id=2004659380]
@@ -34,6 +35,8 @@ metadata/_custom_type_script = "uid://cjrxwvijmmq2n"
 
 [node name="Movement" type="Node" parent="." unique_id=1970217409]
 script = ExtResource("3_2didg")
+walk_speed = 2.0
+max_force = 10000.0
 
 [node name="EntityAI" type="Node" parent="." unique_id=325248145 node_paths=PackedStringArray("vision_area", "sight_raycast", "aim_raycast", "movement", "heading_rotate", "weapon_holder")]
 script = ExtResource("4_ecdfp")
@@ -61,7 +64,7 @@ mesh = SubResource("BoxMesh_ry4vq")
 
 [node name="AimRaycast" type="RayCast3D" parent="Rotate" unique_id=1418617816]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6729835, 0)
-target_position = Vector3(0, 0, -10)
+target_position = Vector3(0, 0, -20)
 collision_mask = 10
 
 [node name="EntityWeaponHolder" parent="Rotate" unique_id=48695689 instance=ExtResource("5_ecdfp")]
@@ -79,3 +82,5 @@ shape = SubResource("SphereShape3D_annch")
 [node name="VisionRaycast" type="RayCast3D" parent="." unique_id=1161752509]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6729835, 0)
 collision_mask = 10
+
+[connection signal="death" from="BasicHealth" to="." method="queue_free"]

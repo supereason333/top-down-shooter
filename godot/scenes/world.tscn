@@ -104,3 +104,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7878115, 2.2629008, -4.4373
 
 [node name="ShooterEntity" parent="." unique_id=109287566 instance=ExtResource("7_i7141")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.007697, 0, -3.281519)
+
+[node name="ShooterEntity2" parent="." unique_id=650059104 instance=ExtResource("7_i7141")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.836544, -4.7683716e-07, 1.5262775)
+
+[node name="ShooterEntity3" parent="." unique_id=1529872702 instance=ExtResource("7_i7141")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.865097, -9.536743e-07, -7.844927)
+
+[node name="ShooterEntity4" parent="." unique_id=852823073 instance=ExtResource("7_i7141")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.735005, -9.536743e-07, -6.1295056)
+
+[node name="ShooterEntity5" parent="." unique_id=1934347877 instance=ExtResource("7_i7141")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.226529, -9.536743e-07, 0.80722284)
