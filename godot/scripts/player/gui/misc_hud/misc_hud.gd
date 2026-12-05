@@ -10,6 +10,14 @@ class_name MiscHUD
 @onready var interact_label:Label = $ItemHover/PanelContainer/MarginContainer/MouseDispTabs/InteractDisplay
 
 var hovered:Object
+var can_pickup := true:
+	set(value):
+		if value == can_pickup: return
+		can_pickup = value
+		if can_pickup:
+			item_hover.modulate.a = 1
+		else:
+			item_hover.modulate.a = 0.5
 
 func _process(_delta: float) -> void:
 	if !hovered:
