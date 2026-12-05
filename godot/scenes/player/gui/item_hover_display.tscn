@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://d3ejsi7jrm63h"]
+
+[ext_resource type="Script" uid="uid://ojsyviydwmhh" path="res://scripts/player/gui/misc_hud/item_hover_display.gd" id="1_8st6h"]
+
+[node name="ItemHover" type="Control" unique_id=2038386147]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_8st6h")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1790690649]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1256758579]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=255652936]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1355217082]
+unique_name_in_owner = true
+layout_mode = 2
+text = "text"
+
+[node name="MassLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=861279593]
+unique_name_in_owner = true
+layout_mode = 2
+text = "mass"
+
+[node name="InteractOptionsBox" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1720781905]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/InteractOptionsBox" unique_id=444629285]
+layout_mode = 2
+text = "F - interaawda"

@@ -1,5 +1,7 @@
 extends Node
 
+@export var default_interact_action:InteractAction
+
 @export var item_lib:ItemLibrary
 @export var projectile_lib:ProjectileLibrary
 

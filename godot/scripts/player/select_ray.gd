@@ -8,28 +8,39 @@ var interact_range := 1.5
 
 var player:Player
 
+var selected:Node3D
+var can_interact := false
+
 func _ready() -> void:
 	player = owner
 
 func _physics_process(_delta: float) -> void:
 	var collider := get_collider()
-	if collider is not Node3D:
-		misc_hud.hovered = null
-		return
-	var dist := player.global_position.distance_squared_to(collider.global_position)
 
-	if dist <= interact_range * interact_range:
-		misc_hud.hovered = collider
-		misc_hud.can_pickup = true
-		if collider is ItemPickup:
-			if Input.is_action_just_pressed("interact"):
-				if inventory.add_item(collider.item):
-					collider.take()
-		elif collider is Interact3D:
-			if Input.is_action_just_pressed("interact"):
-				collider.interact(owner)
-	elif dist <= overlay_range * overlay_range:
-		misc_hud.hovered = collider
-		misc_hud.can_pickup = false
+	var dist := 0.0
+	if collider is Node3D:
+		dist = player.global_position.distance_squared_to(collider.global_position)
+		if dist > overlay_range: collider = null
+
+	if collider != selected:
+		selected = collider
+		misc_hud.item_hover.set_displayed(collider)
+
+	if !selected: return
+
+	if dist < interact_range:
+		misc_hud.item_hover.enabled = true
+		can_interact = true
 	else:
-		misc_hud.hovered = null
+		misc_hud.item_hover.enabled = false
+		can_interact = false
+
+func _unhandled_input(event: InputEvent) -> void:
+	if !is_instance_valid(selected): return
+	if !can_interact: return
+	if selected is Interact3D:
+		selected.interact_input(player, event)
+	elif selected is ItemPickup:
+		if event.is_action_pressed("interact"):
+			if inventory.add_item(selected.item): selected.take()
+			misc_hud.item_hover.set_displayed(null)

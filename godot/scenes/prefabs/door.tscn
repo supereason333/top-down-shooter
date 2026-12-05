@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://c45ke10832o2l" path="res://scenes/misc/interact_3d.tscn" id="1_a8f0k"]
 [ext_resource type="Script" uid="uid://3krbn5hai1va" path="res://scripts/prefabs/door.gd" id="1_fc5hq"]
+[ext_resource type="Script" uid="uid://bqf0u1slpxrom" path="res://scripts/misc/interact_action.gd" id="3_31ha5"]
+[ext_resource type="Resource" uid="uid://dywaw1ri3e84k" path="res://resources/interact_actions/door_open.tres" id="4_bx668"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_pen10"]
 size = Vector3(0.9, 2, 0.09)
@@ -46,6 +48,7 @@ shape = SubResource("BoxShape3D_a8f0k")
 [node name="Interact3D" parent="Hinge" unique_id=1010651354 instance=ExtResource("1_a8f0k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44748914, 0, 0)
 component_name = "Door"
+actions = Array[ExtResource("3_31ha5")]([ExtResource("4_bx668")])
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hinge/Interact3D" unique_id=1974044103]
 shape = SubResource("BoxShape3D_a8f0k")

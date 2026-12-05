@@ -23,6 +23,7 @@
 [ext_resource type="Script" uid="uid://b2p7d7j13ip1c" path="res://scripts/player/gui/misc_hud/misc_hud.gd" id="14_007i1"]
 [ext_resource type="PackedScene" uid="uid://crkd1jmyoefj1" path="res://scenes/player/gui/tooltip_panel.tscn" id="15_myrg7"]
 [ext_resource type="Script" uid="uid://bsiryp3s7kjnq" path="res://scripts/player/gui/hud_equipped_display.gd" id="16_007i1"]
+[ext_resource type="PackedScene" uid="uid://d3ejsi7jrm63h" path="res://scenes/player/gui/item_hover_display.tscn" id="17_uniwh"]
 [ext_resource type="Script" uid="uid://ct5k67k8cxae2" path="res://scripts/player/gui/inventory/equipped_display.gd" id="18_lgqa7"]
 [ext_resource type="Script" uid="uid://b0ms141glek8h" path="res://scripts/item_system/class_scripts/item_filter/item_filter.gd" id="19_3j4b4"]
 [ext_resource type="Script" uid="uid://buoddtpla3ijt" path="res://scripts/player/gui/inventory/equipped_grid.gd" id="19_8ydkj"]
@@ -105,8 +106,6 @@ height = 0.64
 [sub_resource type="SphereMesh" id="SphereMesh_gmlin"]
 radius = 0.05
 height = 0.1
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j4nxn"]
 
 [sub_resource type="Resource" id="Resource_yj68g"]
 script = ExtResource("19_3j4b4")
@@ -325,54 +324,8 @@ mouse_filter = 2
 theme = ExtResource("10_gx1jg")
 script = ExtResource("14_007i1")
 
-[node name="ItemHover" type="Control" parent="CanvasLayer/MiscHUD" unique_id=1435730285]
-layout_mode = 1
-anchors_preset = 0
-mouse_filter = 2
-
-[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/MiscHUD/ItemHover" unique_id=963914336]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -40.0
-offset_top = -40.0
-grow_horizontal = 0
-grow_vertical = 0
-mouse_filter = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MiscHUD/ItemHover/PanelContainer" unique_id=276764898]
-layout_mode = 2
-mouse_filter = 2
-
-[node name="MouseDispTabs" type="TabContainer" parent="CanvasLayer/MiscHUD/ItemHover/PanelContainer/MarginContainer" unique_id=1070409219]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_j4nxn")
-current_tab = 1
-tabs_visible = false
-
-[node name="ItemDisplay" type="VBoxContainer" parent="CanvasLayer/MiscHUD/ItemHover/PanelContainer/MarginContainer/MouseDispTabs" unique_id=133547347]
-visible = false
-layout_mode = 2
-mouse_filter = 2
-metadata/_tab_index = 0
-
-[node name="NameLabel" type="Label" parent="CanvasLayer/MiscHUD/ItemHover/PanelContainer/MarginContainer/MouseDispTabs/ItemDisplay" unique_id=2036876017]
-layout_mode = 2
-text = "text"
-
-[node name="MassLabel" type="Label" parent="CanvasLayer/MiscHUD/ItemHover/PanelContainer/MarginContainer/MouseDispTabs/ItemDisplay" unique_id=805307255]
-layout_mode = 2
-text = "mass"
-
-[node name="InteractDisplay" type="Label" parent="CanvasLayer/MiscHUD/ItemHover/PanelContainer/MarginContainer/MouseDispTabs" unique_id=1117535152]
-layout_mode = 2
-text = "name of interact"
-metadata/_tab_index = 1
+[node name="ItemHover" parent="CanvasLayer/MiscHUD" unique_id=2038386147 instance=ExtResource("17_uniwh")]
+layout_mode = 0
 
 [node name="HUD" type="Control" parent="CanvasLayer" unique_id=1908987801]
 layout_mode = 3

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="InteractAction" format=3 uid="uid://dywaw1ri3e84k"]
+
+[ext_resource type="Script" uid="uid://bqf0u1slpxrom" path="res://scripts/misc/interact_action.gd" id="1_kn7i0"]
+
+[resource]
+script = ExtResource("1_kn7i0")
+display_name = "Open"
+action = &"interact"
+metadata/_custom_type_script = "uid://bqf0u1slpxrom"
