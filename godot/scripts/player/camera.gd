@@ -9,7 +9,7 @@ extends Camera3D
 @onready var select_raycast:RayCast3D = $SelectRay
 @onready var mouse_marker:Node3D = $MouseMarker
 
-var mouse_raycast_depth := 10.0
+var mouse_raycast_depth := 20
 var viewport_size:Vector2i
 var view_depth:float = 0.0
 

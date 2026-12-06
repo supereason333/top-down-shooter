@@ -27,6 +27,7 @@
 [ext_resource type="Script" uid="uid://ct5k67k8cxae2" path="res://scripts/player/gui/inventory/equipped_display.gd" id="18_lgqa7"]
 [ext_resource type="Script" uid="uid://b0ms141glek8h" path="res://scripts/item_system/class_scripts/item_filter/item_filter.gd" id="19_3j4b4"]
 [ext_resource type="Script" uid="uid://buoddtpla3ijt" path="res://scripts/player/gui/inventory/equipped_grid.gd" id="19_8ydkj"]
+[ext_resource type="Script" uid="uid://b2a8snqseuwve" path="res://scripts/player/gui/health_bar.gd" id="19_iqsei"]
 [ext_resource type="Script" uid="uid://bemnat40du5to" path="res://scripts/player/gui/gui_scale_slider.gd" id="26_6cv16"]
 [ext_resource type="Script" uid="uid://bbe1in60m4n21" path="res://scripts/player/gui/pause_menu/pause_menu.gd" id="28_28m0y"]
 
@@ -141,7 +142,7 @@ physics_material_override = ExtResource("1_yj68g")
 script = ExtResource("1_dovo2")
 walk_speed = 2.0
 sprint_speed = 4.0
-max_force = 30000.0
+max_force = 3000.0
 
 [node name="Inventory" type="Node" parent="." unique_id=1910172178]
 unique_name_in_owner = true
@@ -149,6 +150,7 @@ script = ExtResource("2_qek5x")
 body_containers = Array[ExtResource("3_je7p5")]([SubResource("Resource_fm80t"), SubResource("Resource_gx1jg"), SubResource("Resource_ugbui"), SubResource("Resource_fcs02"), SubResource("Resource_myrg7")])
 
 [node name="Health" type="Node" parent="." unique_id=121180424]
+unique_name_in_owner = true
 script = ExtResource("6_ioxgp")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=246572661]
@@ -288,8 +290,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1770958, -0.87408435)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1944815126 node_paths=PackedStringArray("target")]
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5.9379106, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 15, 0)
 top_level = true
+fov = 40.0
 script = ExtResource("3_gmlin")
 target = NodePath("..")
 max_follow_speed = 5.0
@@ -333,6 +336,7 @@ theme = ExtResource("10_gx1jg")
 script = ExtResource("14_007i1")
 
 [node name="ItemHover" parent="CanvasLayer/MiscHUD" unique_id=2038386147 instance=ExtResource("17_uniwh")]
+visible = false
 layout_mode = 0
 
 [node name="HUD" type="Control" parent="CanvasLayer" unique_id=1908987801]
@@ -501,10 +505,29 @@ offset_right = 50.0
 offset_bottom = 33.0
 text = "5"
 
-[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer/HUD" unique_id=1415412148]
-layout_mode = 0
-offset_right = 4.0
+[node name="HealthBar" type="ProgressBar" parent="CanvasLayer/HUD" unique_id=856140670]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -477.0
 offset_bottom = 27.0
+grow_horizontal = 0
+theme_type_variation = &"HealthBar"
+value = 50.0
+show_percentage = false
+script = ExtResource("19_iqsei")
+
+[node name="Label" type="Label" parent="CanvasLayer/HUD/HealthBar" unique_id=74905712]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = 5.0
+offset_right = 62.0
+offset_bottom = 28.0
+grow_vertical = 0
+text = "100/100"
 
 [node name="InventoryUIRoot" type="Control" parent="CanvasLayer" unique_id=1589711058]
 unique_name_in_owner = true

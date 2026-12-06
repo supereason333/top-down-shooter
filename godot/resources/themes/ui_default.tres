@@ -17,6 +17,12 @@ border_width_bottom = 3
 border_color = Color(0.45452422, 0.45452428, 0.45452422, 1)
 corner_detail = 1
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xx8mj"]
+bg_color = Color(0.62, 0.16739999, 0.16739999, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nxkfb"]
+bg_color = Color(0.16899998, 0.65, 0.16899998, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s8dbs"]
 bg_color = Color(0.38738903, 0.387389, 0.38738889, 1)
 border_width_left = 3
@@ -37,6 +43,8 @@ EquipMarkerPanel/styles/panel = SubResource("StyleBoxFlat_johbd")
 GridPanel/base_type = &"Panel"
 GridPanel/styles/panel = SubResource("StyleBoxFlat_7suek")
 HealthBar/base_type = &"ProgressBar"
+HealthBar/styles/background = SubResource("StyleBoxFlat_xx8mj")
+HealthBar/styles/fill = SubResource("StyleBoxFlat_nxkfb")
 HoverButtonPanel/base_type = &"PanelContainer"
 HoverButtonPanel/styles/panel = SubResource("StyleBoxFlat_s8dbs")
 InventoryGrid/base_type = &"GridContainer"
