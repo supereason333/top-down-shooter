@@ -11,26 +11,14 @@ size = Vector3(0.9, 2, 0.09)
 [sub_resource type="BoxShape3D" id="BoxShape3D_a8f0k"]
 size = Vector3(0.9, 2, 0.09)
 
-[sub_resource type="BoxMesh" id="BoxMesh_fc5hq"]
-size = Vector3(0.1, 2, 0.4)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_31ha5"]
-size = Vector3(0.1, 2, 0.4)
-
-[sub_resource type="BoxMesh" id="BoxMesh_bx668"]
-size = Vector3(0.1, 1.094, 0.4)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_bx668"]
-size = Vector3(0.1, 1.094, 0.4)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_uk4ll"]
-size = Vector3(0.2, 2, 0.4)
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_bx668"]
+data = PackedVector3Array(-0.55, -1.05, -0.2, -0.45, -1.05, 0.2, -0.45, -1.05, -0.2, -0.55, -1.05, -0.2, -0.45, -1.05, -0.2, -0.55, 1.05, -0.2, -0.55, -1.05, -0.2, -0.55, 1.05, -0.2, -0.55, -1.05, 0.2, -0.55, -1.05, -0.2, -0.55, -1.05, 0.2, -0.45, -1.05, 0.2, -0.55, -1.05, 0.2, -0.45, 0.9499999, 0.2, -0.45, -1.05, 0.2, -0.55, 1.05, -0.2, -0.45, -1.05, -0.2, -0.45, 0.9499999, -0.2, -0.55, 1.05, -0.2, -0.45, 0.9499999, -0.2, 0.55, 1.05, -0.2, -0.55, -1.05, 0.2, -0.55, 1.05, -0.2, -0.55, 1.05, 0.2, -0.55, -1.05, 0.2, -0.55, 1.05, 0.2, -0.45, 0.9499999, 0.2, -0.55, 1.05, -0.2, 0.55, 1.05, 0.2, -0.55, 1.05, 0.2, -0.55, 1.05, 0.2, 0.45000005, 0.9499999, 0.2, -0.45, 0.9499999, 0.2, 0.55, -1.05, -0.2, 0.45000005, -1.05, -0.2, 0.55, -1.05, 0.2, 0.55, -1.05, -0.2, 0.45000005, 0.9499999, -0.2, 0.45000005, -1.05, -0.2, 0.55, -1.05, 0.2, 0.45000005, -1.05, -0.2, 0.45000005, -1.05, 0.2, 0.55, -1.05, -0.2, 0.55, -1.05, 0.2, 0.55, 1.05, 0.2, 0.55, -1.05, 0.2, 0.45000005, -1.05, 0.2, 0.55, 1.05, 0.2, 0.55, 1.05, -0.2, -0.45, 0.9499999, -0.2, 0.45000005, 0.9499999, -0.2, -0.55, 1.05, -0.2, 0.55, 1.05, -0.2, 0.55, 1.05, 0.2, 0.55, -1.05, -0.2, 0.55, 1.05, -0.2, 0.45000005, 0.9499999, -0.2, 0.55, -1.05, -0.2, 0.55, 1.05, 0.2, 0.55, 1.05, -0.2, -0.55, 1.05, 0.2, 0.55, 1.05, 0.2, 0.45000005, 0.9499999, 0.2, 0.55, 1.05, 0.2, 0.45000005, -1.05, 0.2, 0.45000005, 0.9499999, 0.2, -0.45, -1.05, -0.2, -0.45, -1.05, 0.2, -0.45, 0.9499999, 0.2, -0.45, -1.05, -0.2, -0.45, 0.9499999, 0.2, -0.45, 0.9499999, -0.2, -0.45, 0.9499999, 0.2, 0.45000005, 0.9499999, 0.2, -0.45, 0.9499999, -0.2, 0.45000005, 0.9499999, -0.2, 0.45000005, -1.05, 0.2, 0.45000005, -1.05, -0.2, 0.45000005, 0.9499999, 0.2, 0.45000005, 0.9499999, -0.2, -0.45, 0.9499999, -0.2, 0.45000005, -1.05, 0.2, 0.45000005, 0.9499999, -0.2, 0.45000005, 0.9499999, 0.2)
 
 [node name="Door" type="Node3D" unique_id=1350458795]
 script = ExtResource("1_fc5hq")
 
 [node name="Hinge" type="Node3D" parent="." unique_id=610192193]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44748914, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44748914, 1, 0)
 
 [node name="Panel" type="MeshInstance3D" parent="Hinge" unique_id=969512706]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44748914, 0, 0)
@@ -53,34 +41,19 @@ actions = Array[ExtResource("3_31ha5")]([ExtResource("4_bx668")])
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hinge/Interact3D" unique_id=1974044103]
 shape = SubResource("BoxShape3D_a8f0k")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=925766875]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49792063, 0, 0)
-mesh = SubResource("BoxMesh_fc5hq")
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=536064672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+size = Vector3(1.1, 2.1, 0.4)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=1686185118]
-visible = false
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D" unique_id=1279066822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9802322e-08, -0.05000007, 0)
+operation = 2
+size = Vector3(0.90000004, 2, 0.6376953)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=1094306107]
-shape = SubResource("BoxShape3D_31ha5")
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2032564081]
 
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1626138218]
-transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 1.0487329, 0)
-mesh = SubResource("BoxMesh_bx668")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D3" unique_id=1420130247]
-visible = false
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D3/StaticBody3D" unique_id=549357803]
-shape = SubResource("BoxShape3D_bx668")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=916520340]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49834228, 0, 0)
-mesh = SubResource("BoxMesh_fc5hq")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D2" unique_id=236080725]
-visible = false
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D2/StaticBody3D" unique_id=877290479]
-shape = SubResource("BoxShape3D_uk4ll")
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=5492700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("ConcavePolygonShape3D_bx668")
 
 [connection signal="interacted" from="Hinge/Interact3D" to="." method="_on_interact_3d_interacted"]

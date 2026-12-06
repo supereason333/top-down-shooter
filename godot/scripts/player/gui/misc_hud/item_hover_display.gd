@@ -38,7 +38,7 @@ func set_displayed(new: Node3D) -> void:
 			mass_label.show()
 			interactions_box.hide()
 			name_label.text = displayed.item.display_name
-			mass_label.text = "%d Kg" % (displayed.item.net_mass if displayed.item is ContainerItem else displayed.item.mass)
+			mass_label.text = "%s Kg" % (displayed.item.net_mass if displayed.item is ContainerItem else displayed.item.mass)
 		else:
 			mass_label.hide()
 			interactions_box.hide()

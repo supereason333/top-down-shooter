@@ -19,6 +19,7 @@ var entity:Entity3D
 var has_line_of_sight := false
 var aimed_at_player := false
 var player_last_seen := Vector3.ZERO
+var seen_player := false
 var can_shoot := false
 
 func _ready() -> void:
@@ -48,6 +49,7 @@ func _initialize():
 func _on_body_entered(body: Node3D) -> void:
 	if body is Player:
 		player = body
+		seen_player = false
 		set_process(true)
 		set_physics_process(true)
 
@@ -69,6 +71,7 @@ func _physics_process(delta: float) -> void:
 	var sight_collider = sight_raycast.get_collider()
 	if sight_collider is Player:
 		has_line_of_sight = true
+		seen_player = true
 		player_last_seen = player.global_position
 	else:
 		has_line_of_sight = false
@@ -99,6 +102,7 @@ func shoot_ai(delta: float) -> void:
 		stop_shooting()
 
 func chase_ai(_delta: float) -> void:
+	if !seen_player: return
 	movement.set_target(player_last_seen)
 
 func start_shooting() -> void:

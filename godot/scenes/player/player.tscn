@@ -254,12 +254,20 @@ bones/61/position = Vector3(9.7144515e-17, 0.4059944, 2.6714742e-16)
 bones/62/position = Vector3(-2.9143354e-16, 0.42099023, -6.2450045e-16)
 bones/63/position = Vector3(1.3877788e-17, 0.1572156, 1.3877788e-17)
 
+[node name="Alpha_Surface" parent="Rotate/Y Bot/Skeleton3D" index="0" unique_id=531320291]
+layers = 2
+
+[node name="Alpha_Joints" parent="Rotate/Y Bot/Skeleton3D" index="1" unique_id=672620412]
+layers = 2
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Rotate/Y Bot" unique_id=234281811]
 transform = Transform3D(1, -5.036977e-09, 1.4522783e-10, 5.036977e-09, 0.9983388, -0.0576163, 1.4522783e-10, 0.0576163, 0.9983388, 0.095263384, 1.231501, -0.23018028)
+layers = 2
 mesh = SubResource("CapsuleMesh_28m0y")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Rotate/Y Bot" unique_id=1067216462]
 transform = Transform3D(0.99999315, -0.0008738635, -0.003598945, 0.0006632913, 0.99831057, -0.05810059, 0.0036436366, 0.05809781, 0.99830425, -0.09820948, 1.231501, -0.23018031)
+layers = 2
 mesh = SubResource("CapsuleMesh_28m0y")
 
 [node name="ItemEquip" type="Node3D" parent="Rotate" unique_id=2097747937]
@@ -1216,6 +1224,8 @@ text = "paused"
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1034760354]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015052676, 0)
 light_energy = 0.406
+shadow_enabled = true
+shadow_caster_mask = 4294967293
 omni_range = 5.205
 omni_attenuation = 2.158
 

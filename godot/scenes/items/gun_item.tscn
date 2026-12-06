@@ -21,6 +21,7 @@ shape = SubResource("CapsuleShape3D_jnbt5")
 
 [node name="SmgMp5" type="MeshInstance3D" parent="." unique_id=1486831122]
 transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -1.621682e-08, -0.17778347, -0.08828214)
+layers = 2
 mesh = ExtResource("2_jnbt5")
 
 [node name="BulletOrigin" type="Marker3D" parent="." unique_id=1155241030]
