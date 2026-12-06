@@ -30,6 +30,7 @@
 [ext_resource type="Script" uid="uid://b2a8snqseuwve" path="res://scripts/player/gui/health_bar.gd" id="19_iqsei"]
 [ext_resource type="Script" uid="uid://bemnat40du5to" path="res://scripts/player/gui/gui_scale_slider.gd" id="26_6cv16"]
 [ext_resource type="Script" uid="uid://bbe1in60m4n21" path="res://scripts/player/gui/pause_menu/pause_menu.gd" id="28_28m0y"]
+[ext_resource type="Script" uid="uid://d3o7erq0sv413" path="res://scripts/player/gui/inventory/item_giver.gd" id="30_tffgl"]
 
 [sub_resource type="Resource" id="Resource_kvlxm"]
 script = ExtResource("4_fcs02")
@@ -152,6 +153,7 @@ body_containers = Array[ExtResource("3_je7p5")]([SubResource("Resource_fm80t"), 
 [node name="Health" type="Node" parent="." unique_id=121180424]
 unique_name_in_owner = true
 script = ExtResource("6_ioxgp")
+max_health = 150.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=246572661]
 physics_interpolation_mode = 2
@@ -340,6 +342,7 @@ visible = false
 layout_mode = 0
 
 [node name="HUD" type="Control" parent="CanvasLayer" unique_id=1908987801]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -531,7 +534,6 @@ text = "100/100"
 
 [node name="InventoryUIRoot" type="Control" parent="CanvasLayer" unique_id=1589711058]
 unique_name_in_owner = true
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -1199,6 +1201,24 @@ offset_right = 112.0
 offset_bottom = 23.0
 rotation = 1.5707964
 text = "GUI scale: 1.0"
+
+[node name="ItemGiver" type="ScrollContainer" parent="CanvasLayer/InventoryUIRoot" unique_id=912731720]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -96.0
+offset_top = -200.0
+grow_horizontal = 0
+grow_vertical = 0
+horizontal_scroll_mode = 0
+
+[node name="ItemGiver" type="VBoxContainer" parent="CanvasLayer/InventoryUIRoot/ItemGiver" unique_id=697667845]
+layout_mode = 2
+script = ExtResource("30_tffgl")
 
 [node name="OverrideUI" type="Control" parent="CanvasLayer" unique_id=1436547314]
 visible = false
