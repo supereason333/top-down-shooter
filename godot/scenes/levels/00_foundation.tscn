@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cwxubrqq2efdg" path="res://scripts/world/item_drops.gd" id="3_to3vw"]
 [ext_resource type="PackedScene" uid="uid://bbtlv40mjnrgo" path="res://scenes/item_stuff/item_pickup.tscn" id="4_sxgak"]
 [ext_resource type="PackedScene" uid="uid://cf0bmrhgluk3u" path="res://scenes/player/player.tscn" id="4_tmkeu"]
+[ext_resource type="Script" uid="uid://b3rg3soutxgw8" path="res://scripts/world/room.gd" id="5_tmkeu"]
 [ext_resource type="PackedScene" uid="uid://dfj0deomlsgst" path="res://scenes/prefabs/door.tscn" id="6_to3vw"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_45v46"]
@@ -37,11 +38,17 @@ size = Vector3(0.2, 4, 4)
 [sub_resource type="BoxShape3D" id="BoxShape3D_tmkeu"]
 size = Vector3(0.2, 4, 4)
 
+[sub_resource type="BoxMesh" id="BoxMesh_tmkeu"]
+size = Vector3(0.2, 2, 4)
+
 [sub_resource type="BoxMesh" id="BoxMesh_g7ke4"]
 size = Vector3(0.2, 4, 4.87)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qy0y1"]
 size = Vector3(0.2, 4, 4.87)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g7ke4"]
+size = Vector3(10.150024, 3.8641968, 10.141541)
 
 [node name="World" type="Node3D" unique_id=694485405]
 script = ExtResource("1_45v46")
@@ -64,11 +71,19 @@ environment = SubResource("Environment_sxgak")
 [node name="Player" parent="." unique_id=363198349 instance=ExtResource("4_tmkeu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1304913, 0)
 
-[node name="StartRoom" type="Node3D" parent="." unique_id=1332101048]
+[node name="StartRoom" type="Node3D" parent="." unique_id=1332101048 node_paths=PackedStringArray("ceilling", "room_area")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2, 0)
+script = ExtResource("5_tmkeu")
+ceilling = NodePath("Ceilling")
+room_area = NodePath("Area3D")
 
 [node name="Floor" type="MeshInstance3D" parent="StartRoom" unique_id=443744121]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -5, -2, 0)
+mesh = SubResource("QuadMesh_sxgak")
+
+[node name="Ceilling" type="MeshInstance3D" parent="StartRoom" unique_id=1327137758]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -5, 2, 0)
+visible = false
 mesh = SubResource("QuadMesh_sxgak")
 
 [node name="Walls" type="Node3D" parent="StartRoom" unique_id=1747370239]
@@ -112,6 +127,10 @@ visible = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StartRoom/Walls/MeshInstance3D5/StaticBody3D" unique_id=132659628]
 shape = SubResource("BoxShape3D_tmkeu")
 
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="StartRoom/Walls" unique_id=1069142773]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 1, -5)
+mesh = SubResource("BoxMesh_tmkeu")
+
 [node name="MeshInstance3D6" type="MeshInstance3D" parent="StartRoom/Walls" unique_id=1998377123]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.489858, 0, -5)
 mesh = SubResource("BoxMesh_g7ke4")
@@ -139,4 +158,12 @@ preloaded_item = &"brick"
 
 [node name="ItemPickup3" parent="StartRoom" unique_id=1484851907 instance=ExtResource("4_sxgak")]
 transform = Transform3D(0.73061687, 0.57823604, 0.36310062, -0.3648725, 0.7801386, -0.50818485, -0.5771196, 0.23880297, 0.78096485, -3.0473924, -0.22992086, 2.0866745)
-preloaded_item = &"brick"
+preloaded_item = &"gun"
+
+[node name="Area3D" type="Area3D" parent="StartRoom" unique_id=2079180896]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StartRoom/Area3D" unique_id=1622082580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.008484, 0.03945923, 0.0043029785)
+shape = SubResource("BoxShape3D_g7ke4")

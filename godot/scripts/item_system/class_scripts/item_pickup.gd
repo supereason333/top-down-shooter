@@ -10,7 +10,17 @@ func _ready() -> void:
 		if !item: queue_free()
 		return
 	item = Global.item_lib.get_new(preloaded_item)
-	if !item: queue_free()
+	if !item:
+		queue_free()
+		return
+	var master :=  item.get_master()
+	if master.item_pickup_scene:
+		var new:ItemPickup = master.item_pickup_scene.instantiate()
+		new.item = item
+		new.transform = transform
+		get_parent().add_child.call_deferred(new)
+		queue_free()
+
 
 func take() -> ItemData:
 	queue_free()

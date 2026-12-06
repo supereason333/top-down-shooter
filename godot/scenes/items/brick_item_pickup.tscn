@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bph4ph8ajqore"]
+
+[ext_resource type="PackedScene" uid="uid://b37kc0oaqppjs" path="res://scenes/item_stuff/item_pickup_base.tscn" id="1_72leq"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_72leq"]
+size = Vector3(0.078, 0.07, 0.255)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vy8it"]
+albedo_color = Color(0.95891744, 0.4565062, 0.30415618, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jmtlw"]
+size = Vector3(0.078, 0.07, 0.255)
+
+[node name="ItemPickup" unique_id=19798014 instance=ExtResource("1_72leq")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="0" unique_id=1538946902]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
+mesh = SubResource("BoxMesh_72leq")
+surface_material_override/0 = SubResource("StandardMaterial3D_vy8it")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=1341339056]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
+shape = SubResource("BoxShape3D_jmtlw")
+
+[node name="Label3D" type="Label3D" parent="." index="2" unique_id=2079314039]
+transform = Transform3D(0, 0.9999999, 4.371139e-08, 0, -4.3711385e-08, 1, 0.9999999, 0, 0, 0, 0.03633167, 0)
+pixel_size = 0.002
+text = "brick"

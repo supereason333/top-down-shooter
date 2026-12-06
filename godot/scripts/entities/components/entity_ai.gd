@@ -101,10 +101,6 @@ func shoot_ai(delta: float) -> void:
 func chase_ai(_delta: float) -> void:
 	movement.set_target(player_last_seen)
 
-
-
-
-
 func start_shooting() -> void:
 	if can_shoot: return
 	can_shoot = true

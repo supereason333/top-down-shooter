@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://d0w7jb6jwav0j"]
+
+[ext_resource type="Script" uid="uid://ue1t3omukame" path="res://scripts/item_system/class_scripts/item_pickup.gd" id="1_r7mkb"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_72leq"]
+size = Vector3(0.078, 0.07, 0.255)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vy8it"]
+albedo_color = Color(0.95891744, 0.4565062, 0.30415618, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jmtlw"]
+size = Vector3(0.078, 0.07, 0.255)
+
+[node name="BrickItemPickup" type="RigidBody3D" unique_id=1512879876]
+script = ExtResource("1_r7mkb")
+metadata/_custom_type_script = "uid://ue1t3omukame"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=248646001]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
+mesh = SubResource("BoxMesh_72leq")
+surface_material_override/0 = SubResource("StandardMaterial3D_vy8it")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1357706496]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
+shape = SubResource("BoxShape3D_jmtlw")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1227181071]
+transform = Transform3D(0, 0.9999999, 4.371139e-08, 0, -4.3711385e-08, 1, 0.9999999, 0, 0, 0, 0.03633167, 0)
+pixel_size = 0.002
+text = "brick"

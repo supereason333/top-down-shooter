@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b37kc0oaqppjs"]
+
+[ext_resource type="Script" uid="uid://ue1t3omukame" path="res://scripts/item_system/class_scripts/item_pickup.gd" id="1_rylhv"]
+
+[node name="ItemPickup" type="RigidBody3D" unique_id=19798014]
+collision_layer = 5
+script = ExtResource("1_rylhv")
