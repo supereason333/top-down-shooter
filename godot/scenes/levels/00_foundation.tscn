@@ -69,7 +69,7 @@ shape = SubResource("WorldBoundaryShape3D_45v46")
 environment = SubResource("Environment_sxgak")
 
 [node name="Player" parent="." unique_id=363198349 instance=ExtResource("4_tmkeu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7062397, 1.1304913, -8.615707)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16951323, 1.1304913, 0.30323982)
 
 [node name="Map" type="CSGCombiner3D" parent="." unique_id=2089505991]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
@@ -107,12 +107,13 @@ metadata/_custom_type_script = "uid://dmqeaohdepidp"
 
 [node name="Label3D" type="Label3D" parent="Map/Rooms/Room2" unique_id=1761022994]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.3028021, -1.684788, -1.0560474)
-text = "Drag items out and right click to drop"
+text = "Drag items out of inventory and right click to drop"
 
 [node name="Label3D2" type="Label3D" parent="Map/Rooms/Room2" unique_id=1000553182]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -6.1378174, -1.684788, -1.0560474)
 text = "Press \"E\" for inventory
-Pick up this toolbelt to carry more stuff"
+Pick up this toolbelt to carry more stuff
+Hover over \"toolbelt\" in inventory top left to see contents"
 
 [node name="ItemPickup" parent="Map/Rooms/Room2" unique_id=110102392 instance=ExtResource("4_sxgak")]
 transform = Transform3D(0.6231701, 0, -0.7820864, 0.58010614, 0.6706856, 0.46223128, 0.52453405, -0.7417418, 0.4179512, 0.118554115, 4.7683716e-07, 0.31573653)
