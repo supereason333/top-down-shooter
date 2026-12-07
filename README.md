@@ -4,7 +4,7 @@ It is suppose to be a top down extraction shooter esque game. This was made for 
 
 ## How to run game
 
-To play, you can play the webexport on my Itch.io https://supereason333.itch.io/top-down-shooter-3d. Playing the downloaded versions, the windows version may give a windows defender warning and the macos one needs you to go into the setting to click "allow anyways" in the security page because it dosent have notarization.
+To play, you can play the webexport on my Itch.io https://supereason333.itch.io/top-down-shooter-3d. Playing the downloaded versions, the windows version may give a windows defender warning and the macos one needs you to go into the setting to click "allow anyways" in the security page because it dosent have notarization. You can also download the release from the Github release page hereh https://github.com/supereason333/top-down-shooter/releases/tag/w7.
 
 ## Controls
 
